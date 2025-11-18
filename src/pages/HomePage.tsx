@@ -1,0 +1,125 @@
+import { useState, useEffect } from 'react';
+import "./HomePage.css";
+import Header from "./Header.tsx";
+
+interface Brand {
+    id: number;
+    name: string;
+}
+
+interface Model {
+    id: number;
+    name: string;
+}
+
+interface AdOfDay {
+    id: number;
+    brand: string;
+    model: string;
+    price: number;
+    mileage: number;
+    year: number;
+    photo_url: string;
+}
+
+export default function HomePage() {
+    const [brands, setBrands] = useState<Brand[]>([]);
+    const [models, setModels] = useState<Model[]>([]);
+    const [selectedBrand, setSelectedBrand] = useState("");
+    const [adOfDay, setAdOfDay] = useState<AdOfDay | null>(null);
+
+
+    //Pobieranie Modeli
+    useEffect(() => {
+        fetch("http://localhost/Jancur-Projekt/get_brands.php")
+            .then((res) => res.json())
+            .then((data) => setBrands(data));
+    }, []);
+
+
+    //Pobieranie Marek
+    useEffect(() => {
+        if(!selectedBrand) {
+            setModels([]);
+            return;
+        }
+
+        fetch(`http://localhost/Jancur-Projekt/get_models.php?brand_id=${selectedBrand}`)
+            .then((res) => res.json())
+            .then((data) => setModels(data));
+    }, [selectedBrand]);
+
+
+    //Pobieranie losowego ogłoszenia
+    useEffect(() => {
+        fetch("http://localhost/Jancur-Projekt/random_ad.php")
+            .then((res) => res.json())
+            .then((data) => setAdOfDay(data));
+    }, []);
+
+
+    return (
+        <>
+            <Header />
+            <div className="container">
+                {/* FORMULARZ */}
+                <form className="form-section">
+                    <select value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)}>
+                        <option value="">MARKA POJAZDU:</option>
+                        {brands.map((brand) => (
+                            <option key={brand.id} value={brand.id}>
+                                {brand.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <select disabled={!selectedBrand}>
+                        <option value=''>
+                            {selectedBrand ? "WYBIERZ MODEL:" : "WYBIERZ MARKĘ POJAZDU:"}
+                        </option>
+                        {models.map((model) => (
+                            <option key={model.id} value={model.id}>
+                                {model.name}
+                            </option>
+                        ))}
+                    </select>
+
+                    <div className="form-row">
+                        <input type="number" placeholder="CENA OD:" />
+                        <input type="number" placeholder="CENA DO:" />
+                    </div>
+
+                    <select>
+                        <option value="">TYP PALIWA:</option>
+                        <option value="Benzyna">Benzyna</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="LPG">LPG</option>
+                    </select>
+
+                    <div className="form-row">
+                        <input type="number" placeholder="PRZEBIEG OD:" />
+                        <input type="number" placeholder="PRZEBIEG DO:" />
+                    </div>
+
+                    <div className="form-button">
+                        <button type="submit">SZUKAJ</button>
+                    </div>
+                </form>
+
+
+                {/*OGŁOSZENIE DNIA*/}
+                {adOfDay && (
+                    <div className="ad-section">
+                        <img src={`../../photos/${adOfDay.photo_url}`} alt=""/>
+                        <div className="ad-label">
+                            <a href={`../../photos/${adOfDay.id}`}>LOSOWE OGŁOSZENIE</a>
+                        </div>
+                        <div className="ad-description">
+                            {adOfDay.brand.toUpperCase()} {adOfDay.model} | {adOfDay.year} | {adOfDay.mileage} km | {adOfDay.price} zł
+                        </div>
+                    </div>
+                )}
+            </div>
+        </>
+    );
+}

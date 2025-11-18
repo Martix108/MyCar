@@ -1,0 +1,160 @@
+header {
+    width: 100%;
+    height: 12vh;
+    background-color: rgba(238, 238, 238, 1);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    margin-left: 50px;
+}
+
+.logo img {
+    height: 5vw;
+    border-radius: 10px;
+}
+
+.auth-button {
+    background-color: rgba(0, 113, 206, 1);
+    color: white;
+    padding: 1vw 2vh;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.5vw;
+    margin-right: 50px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5vw;
+    gap: 5vw;
+}
+
+.form-section, .ad-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 43vw;
+    height: 82vh;
+    background-color: rgba(238, 238, 238, 1);
+    padding: 1.25vw;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.form-section select {
+    height: 10vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2vh;
+    margin: 0;
+    display: flex;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    border-radius: 10px;
+    font-size: 1.5vw;
+    color: #757575;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-section input, button {
+    height: 10vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2vh;
+    margin: 0;
+    display: flex;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    font-size: 1.5vw;
+    color: #757575;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.form-row {
+    display: flex;
+    gap: 50px;
+}
+
+.form-button {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.form-button button {
+    display: block;
+    width: 47%;
+    height: 100%;
+    text-decoration: none;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(200, 40, 20, 1);
+    color: white;
+    font-weight: bold;
+    font-size: 1.5vw;
+    cursor: pointer;
+    padding: 3vh;
+}
+
+.ad-section {
+    padding: 0;
+}
+
+.ad-section img {
+    height: 70%;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    width: 100%;
+}
+
+.ad-label {
+    height: 10vh;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1.25vh;
+    margin: 1vw;
+    display: flex;
+    background-color: rgba(217, 217, 217, 1);
+    font-weight: bold;
+    font-size: 1.5vw;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+.ad-label a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ad-description {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    font-size: 1.25vw;
+    padding-bottom: 2vw;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
