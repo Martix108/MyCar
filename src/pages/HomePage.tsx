@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from "react-router-dom";
 import "./HomePage.css";
 import Header from "./Header.tsx";
 
@@ -27,9 +28,10 @@ export default function HomePage() {
     const [models, setModels] = useState<Model[]>([]);
     const [selectedBrand, setSelectedBrand] = useState("");
     const [adOfDay, setAdOfDay] = useState<AdOfDay | null>(null);
+    const navigate = useNavigate();
 
 
-    //Pobieranie Modeli
+    //Pobieranie Marek
     useEffect(() => {
         fetch("http://localhost/Jancur-Projekt/get_brands.php")
             .then((res) => res.json())
@@ -37,7 +39,7 @@ export default function HomePage() {
     }, []);
 
 
-    //Pobieranie Marek
+    //Pobieranie Modeli
     useEffect(() => {
         if(!selectedBrand) {
             setModels([]);
@@ -57,13 +59,20 @@ export default function HomePage() {
             .then((data) => setAdOfDay(data));
     }, []);
 
+    //Navigator do wyszukiwarki
+    const handleSearch = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        navigate("/wyszukiwarka");
+    }
+
 
     return (
         <>
             <Header />
             <div className="container">
                 {/* FORMULARZ */}
-                <form className="form-section">
+                <form className="form-section" onSubmit={handleSearch}>
                     <select value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)}>
                         <option value="">MARKA POJAZDU:</option>
                         {brands.map((brand) => (
