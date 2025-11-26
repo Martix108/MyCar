@@ -1,0 +1,159 @@
+.logo {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    margin-left: 50px;
+}
+
+.logo img {
+    height: 5vw;
+    border-radius: 10px;
+}
+
+.auth-button {
+    background-color: rgba(0, 113, 206, 1);
+    color: white;
+    padding: 1vw 2vh;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.5vw;
+    margin-right: 50px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.form-section {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 4vh 6vw;
+    box-sizing: border-box;
+    height: auto;
+    background-color: rgb(255, 255, 255);
+    padding: 2vw;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    margin-top: 1.5vh;
+}
+
+.form-section input {
+    width: 100%;
+    height: 8vh;
+    padding: 1.5vh;
+    font-size: 1vw;
+    color: #757575;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+}
+
+.form-section select {
+    width: 100%;
+    height: 8vh;
+    padding: 1.5vh;
+    font-size: 1vw;
+    color: #757575;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    appearance: none; /* usuwa domyślny wygląd strzałki (opcjonalnie) */
+    -webkit-appearance: none;
+}
+
+.form-button {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.form-button a {
+    width: 100%;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.form-button button {
+    width: 100%;
+    height: 8.22vh;
+    padding: 3.5vh;
+    font-size: 1vw;
+    background-color: rgba(200, 40, 20, 1);
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+
+.results {
+    margin: 6vh auto;
+    width: 95%;
+}
+
+.card {
+    background: rgba(238, 238, 238, 1);
+    display: flex;
+    padding: 30px;
+    margin-bottom: 4vh;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    align-items: center;
+}
+
+.card img {
+    width: 19.5vw;
+    height: 25vh;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 60px;
+}
+
+.car-details {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.car-title {
+    font-size: 2vw;
+    font-weight: bold;
+    margin-bottom: 10vh;
+}
+
+.car-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.car-info {
+    margin-bottom: 3vh;
+    font-size: 1.5vw;
+}
+
+.car-location {
+    color: #777;
+    font-size: 1.25vw;
+}
+
+.price {
+    font-size: 2.5vw;
+    font-weight: bold;
+    white-space: nowrap;
+    justify-content: flex-end;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

@@ -21,14 +21,14 @@
     box-shadow: 0 10px 8px rgba(0,0,0,0.25);
 }
 
-.container {
+.home-container {
     display: flex;
     justify-content: space-between;
     padding: 20px 5vw;
     gap: 5vw;
 }
 
-.form-section, .ad-section {
+.home-form-section, .home-ad-section {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -42,7 +42,7 @@
     overflow: hidden;
 }
 
-.form-section select {
+.home-form-section select {
     height: 10vh;
     width: 100%;
     box-sizing: border-box;
@@ -59,7 +59,7 @@
     -webkit-appearance: none;
 }
 
-.form-section input, button {
+.home-form-section input, button {
     height: 10vh;
     width: 100%;
     box-sizing: border-box;
@@ -74,17 +74,17 @@
     box-shadow: 0 10px 8px rgba(0,0,0,0.25);
 }
 
-.form-row {
+.home-form-row {
     display: flex;
     gap: 50px;
 }
 
-.form-button {
+.home-form-button {
     display: flex;
     justify-content: flex-end;
 }
 
-.form-button button {
+.home-form-button button {
     display: block;
     width: 47%;
     height: 100%;
@@ -101,18 +101,18 @@
     padding: 3vh;
 }
 
-.ad-section {
+.home-ad-section {
     padding: 0;
 }
 
-.ad-section img {
+.home-ad-section img {
     height: 70%;
     object-fit: cover;
     border-radius: 10px 10px 0 0;
     width: 100%;
 }
 
-.ad-label {
+.home-ad-label {
     height: 10vh;
     box-sizing: border-box;
     justify-content: center;
@@ -127,12 +127,12 @@
     border-radius: 10px;
     box-shadow: 0 10px 8px rgba(0,0,0,0.25);
 }
-.ad-label a {
+.home-ad-label a {
     color: inherit;
     text-decoration: none;
 }
 
-.ad-description {
+.home-ad-description {
     justify-content: center;
     align-items: center;
     text-align: center;

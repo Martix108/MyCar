@@ -70,9 +70,9 @@ export default function HomePage() {
     return (
         <>
             <Header />
-            <div className="container">
+            <div className="home-container">
                 {/* FORMULARZ */}
-                <form className="form-section" onSubmit={handleSearch}>
+                <form className="home-form-section" onSubmit={handleSearch}>
                     <select value={selectedBrand} onChange={(e) => setSelectedBrand(e.target.value)}>
                         <option value="">MARKA POJAZDU:</option>
                         {brands.map((brand) => (
@@ -93,7 +93,7 @@ export default function HomePage() {
                         ))}
                     </select>
 
-                    <div className="form-row">
+                    <div className="home-form-row">
                         <input type="number" placeholder="CENA OD:" />
                         <input type="number" placeholder="CENA DO:" />
                     </div>
@@ -105,12 +105,12 @@ export default function HomePage() {
                         <option value="LPG">LPG</option>
                     </select>
 
-                    <div className="form-row">
+                    <div className="home-form-row">
                         <input type="number" placeholder="PRZEBIEG OD:" />
                         <input type="number" placeholder="PRZEBIEG DO:" />
                     </div>
 
-                    <div className="form-button">
+                    <div className="home-form-button">
                         <button type="submit">SZUKAJ</button>
                     </div>
                 </form>
@@ -118,12 +118,12 @@ export default function HomePage() {
 
                 {/*OGŁOSZENIE DNIA*/}
                 {adOfDay && (
-                    <div className="ad-section">
+                    <div className="home-ad-section">
                         <img src={`../../photos/${adOfDay.photo_url}`} alt=""/>
-                        <div className="ad-label">
+                        <div className="home-ad-label">
                             <a href={`../../photos/${adOfDay.id}`}>LOSOWE OGŁOSZENIE</a>
                         </div>
-                        <div className="ad-description">
+                        <div className="home-ad-description">
                             {adOfDay.brand.toUpperCase()} {adOfDay.model} | {adOfDay.year} | {adOfDay.mileage} km | {adOfDay.price} zł
                         </div>
                     </div>
