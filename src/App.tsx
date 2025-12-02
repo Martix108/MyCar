@@ -9,7 +9,7 @@ export default function App() {
             <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/wyszukiwarka" element={<SearchPage />} />
-                <Route path="/login" element={<LoginForm />} />
+                <Route path="/logowanie" element={<LoginForm />} />
             </Routes>
     </BrowserRouter>
   );
