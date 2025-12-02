@@ -9,7 +9,7 @@ export default function Header() {
                     <img src={logo} alt="MyCar logo"/>
                 </a>
             </div>
-            <a href="/logowanie" className="auth-button">
+            <a href="/login" className="auth-button">
                 Zaloguj się | Zarejestruj się
             </a>
         </header>

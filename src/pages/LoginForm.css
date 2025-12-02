@@ -1,0 +1,105 @@
+.logo {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    margin-left: 50px;
+}
+
+.logo img {
+    height: 5vw;
+    border-radius: 10px;
+}
+
+.auth-button {
+    background-color: rgba(0, 113, 206, 1);
+    color: white;
+    padding: 1vw 2vh;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.5vw;
+    margin-right: 50px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.main-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5vw;
+    gap: 5vw;
+}
+
+.login, .register {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 43vw;
+    height: auto;
+    min-height: 82vh;
+    background-color: rgba(238, 238, 238, 1);
+    padding: 1.25vw;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.login-title {
+    text-align: center;
+    font-size: 2vw;
+    font-weight: bold;
+    margin-bottom: 40px;
+}
+
+.login-text {
+    height: 10vh;
+    box-sizing: border-box;
+    padding: 2vh;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    font-size: 1.5vw;
+    color: #757575;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    margin-bottom: 2.5vh;
+    font-weight: bold;
+    align-items: center;
+}
+
+.form-button {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.form-button button {
+    width: 47%;
+    text-decoration: none;
+    text-align: center;
+    background-color: rgba(0, 113, 206, 1);
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.5vw;
+    cursor: pointer;
+    padding: 3vh;
+    border: none;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.login-error {
+    color: red;
+    margin: 10px 0;
+    font-size: 1vw;
+}
+
+.register-success {
+    color: green;
+    margin: 10px 0;
+    font-size: 1vw;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
