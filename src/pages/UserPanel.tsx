@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./UserPanel.css";
 import Header from "./Header.tsx";
@@ -18,44 +18,53 @@ interface Ad {
     photo_url: string;
 }
 
+function useQuery() {
+    return new URLSearchParams(useLocation().search);
+}
+
 export default function UserPanel() {
-    const { id } = useParams<{ id: string }>();
+    const query = useQuery();
+    const id = query.get("id");
 
     // Dane użytkownika
     const [user, setUser] = useState<UserData | null>(null);
     const [userAd, setUserAd] = useState<Ad | null>(null);
     const [likedAd, setLikedAd] = useState<Ad | null>(null);
+    const [loading, setLoading] = useState(true);
 
     // Wczytanie danych użytkownika
     useEffect(() => {
-        setUser({
-            id: Number(id),
-            email: "jan.kowalski@example.com",
-            name: "Jan Kowalski",
-            phone_number: "123456789",
-            is_admin: 1
-        });
+        if (!id) return;
 
-        setUserAd({
-            id: 5,
-            title: "Audi A4 B8",
-            price: 34500,
-            photo_url: "default.jpg"
-        });
+        async function loadData() {
+            try {
+                //użytkownik
+                const u = await fetch(`http://localhost/Jancur-Projekt/get_user.php?id=${id}`).then((res) => res.json());
 
-        setLikedAd({
-            id: 12,
-            title: "Volkswagen Golf 7",
-            price: 52000,
-            photo_url: "default2.jpg"
-        });
+                //ostatnie ogłoszenie
+                const ad = await fetch(`http://localhost/Jancur-Projekt/get_user_ad.php?id=${id}`).then((res) => res.json());
+
+                //ostatnie polubione
+                const liked = await fetch(`http://localhost/Jancur-Projekt/get_liked_ad.php?id=${id}`).then((res) => res.json());
+
+                setUser(u || null);
+                setUserAd(ad || null);
+                setLikedAd(liked || null);
+            } catch (error) {
+                console.error("Błąd pobierania danych:", error);
+            }
+
+            setLoading(false);
+        }
+
+        loadData();
     }, [id]);
 
-    if (!user) {
-        return <div>Ładowanie...</div>;
-    }
+    if (loading) return <div>ładowanie...</div>;
+    if (!user) return <div>Błąd ładowania danych użytkownika.</div>;
 
     const [firstName, lastName] = user.name.split(" ", 2);
+
 
     return (
         <>
@@ -112,7 +121,7 @@ export default function UserPanel() {
                             <>
                                 <div className="my-cars-photo-info">
                                     <div className="my-cars-photo">
-                                        <img src={`/Zdjecia-Ogloszenia/${likedAd.photo_url}`} alt="zdjęcie"/>
+                                        <img src={`../../photos/${likedAd.photo_url}`} alt="zdjęcie"/>
                                     </div>
 
                                     <div>
