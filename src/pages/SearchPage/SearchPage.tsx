@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useSearchParams} from 'react-router-dom';
 import "./SearchPage.css";
-import Header from "./Header.tsx";
+import Header from "../Header/Header.tsx";
 
 interface Brand {
     id: number;

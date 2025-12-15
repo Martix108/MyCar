@@ -1,5 +1,5 @@
 import "./Header.css";
-import logo from "../assets/Logo-strony.png";
+import logo from "../../assets/Logo-strony.png";
 
 export default function Header() {
     return (

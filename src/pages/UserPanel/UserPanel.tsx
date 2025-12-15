@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./UserPanel.css";
-import Header from "./Header.tsx";
+import Header from "../Header/Header.tsx";
 
 interface UserData {
     id: number;

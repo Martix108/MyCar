@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import "./HomePage.css";
-import Header from "./Header.tsx";
+import Header from "../Header/Header.tsx";
 
 interface Brand {
     id: number;

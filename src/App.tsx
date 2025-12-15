@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import HomePage from "./pages/HomePage";
-import SearchPage from "./pages/SearchPage";
-import LoginForm from "./pages/LoginForm.tsx";
-import UserPanel from "./pages/UserPanel.tsx";
+import HomePage from "./pages/HomePage/HomePage.tsx";
+import SearchPage from "./pages/SearchPage/SearchPage.tsx";
+import LoginForm from "./pages/LoginForm/LoginForm.tsx";
+import UserPanel from "./pages/UserPanel/UserPanel.tsx";
 
 export default function App() {
     return (

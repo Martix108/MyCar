@@ -1,6 +1,6 @@
 import {useState} from "react";
 import "./LoginForm.css";
-import Header from "./Header.tsx";
+import Header from "../Header/Header.tsx";
 
 export default function LoginForm() {
     const [loginEmail, setLoginEmail] = useState("");
