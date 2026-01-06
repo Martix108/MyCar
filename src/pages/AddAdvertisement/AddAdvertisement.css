@@ -1,0 +1,126 @@
+.return-button {
+    background-color: rgba(0, 113, 206, 1);
+    color: white;
+    padding: 1vw 2vh;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.5vw;
+    margin-right: 50px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+}
+
+.main-container-add-advertisement {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 1.5vw;
+    width: 87vw;
+    height: auto;
+    min-height: 78vh;
+    margin: 1vw auto 4vh;
+    background-color: rgba(238, 238, 238, 1);
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.main-container-rows {
+    display: flex;
+    flex-direction: row;
+    gap: 7vw;
+}
+
+.ad-data-left input, button, select {
+    height: 10vh;
+    width: 40vw;
+    box-sizing: border-box;
+    justify-content: left;
+    padding: 2vh;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    font-size: 1.5vw;
+    color: #757575;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    margin: 0 0 2.5vh;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.ad-data-right input, textarea, select {
+    height: 10vh;
+    width: 40vw;
+    box-sizing: border-box;
+    justify-content: right;
+    padding: 2vh;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    font-size: 1.5vw;
+    color: #757575;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    margin: 0 0 2.5vh;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.main-container-add-advertisement textarea.my-data-right-title {
+    height: 22.5vh;
+    width: 87vw;
+    resize: none;
+}
+
+.main-container-add-advertisement textarea.my-data-right-title::placeholder {
+    padding-top: 7.5vh;
+    text-align: left;
+}
+
+.main-container-title {
+    height: 10vh;
+    width: 87vw;
+    box-sizing: border-box;
+    padding: 2vh;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    font-size: 1.5vw;
+    color: #757575;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    margin: 0 0 2.5vh;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-button {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.form-button button {
+    display: block;
+    width: 18vw;
+    height: 100%;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.4vw;
+    cursor: pointer;
+    padding: 3vh;
+    margin-top: 2vh;
+}
+
+.form-button button.form-button-red {
+    background-color: rgba(200, 40, 20, 1);
+    color: white;
+}
+
+.form-button button.form-button-green {
+    background-color: rgba(134, 221, 41, 1);
+    color: black;
+    margin-left: 4vw;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

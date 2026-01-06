@@ -4,6 +4,7 @@ import SearchPage from "./pages/SearchPage/SearchPage.tsx";
 import LoginForm from "./pages/LoginForm/LoginForm.tsx";
 import UserPanel from "./pages/UserPanel/UserPanel.tsx";
 import ChangeUserData from "./pages/ChangeUserData/ChangeUserData.tsx";
+import AddAdvertisement from "./pages/AddAdvertisement/AddAdvertisement.tsx";
 
 export default function App() {
     return (
@@ -14,6 +15,7 @@ export default function App() {
                 <Route path="/logowanie" element={<LoginForm />} />
                 <Route path="/userpanel" element={<UserPanel />} />
                 <Route path="/change-user-data" element={<ChangeUserData />} />
+                <Route path="/add-advertisement" element={<AddAdvertisement />} />
             </Routes>
     </BrowserRouter>
   );
