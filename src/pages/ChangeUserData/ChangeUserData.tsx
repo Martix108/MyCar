@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {useSearchParams, useNavigate} from "react-router-dom";
 import Header from "../Header/Header.tsx";
 import "./ChangeUserData.css"
+import * as React from "react";
 
 interface UserData {
     id: number;

@@ -31,14 +31,13 @@
     width: 87vw;
     box-sizing: border-box;
     padding: 2vh;
-    margin: 0;
     border: none;
     background-color: rgba(217, 217, 217, 1);
     font-size: 1.5vw;
     color: #757575;
     border-radius: 10px;
     box-shadow: 0 10px 8px rgba(0,0,0,0.25);
-    margin-bottom: 2.5vh;
+    margin: 0 0 2.5vh;
     appearance: none;
     -webkit-appearance: none;
 }
