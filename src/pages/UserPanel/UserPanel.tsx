@@ -1,5 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./UserPanel.css";
 import Header from "../Header/Header.tsx";
 
@@ -81,7 +82,7 @@ export default function UserPanel() {
                     <div className="my-data-info">NUMER TELEFONU: {user.phone_number}</div>
 
                     <div className="my-data-change">
-                        <a href="/edit-data">Zmień dane</a>
+                        <Link to={`/change-user-data?id=${user.id}`}>Zmień dane</Link>
                     </div>
                 </div>
 
