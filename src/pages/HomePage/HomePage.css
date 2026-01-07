@@ -36,7 +36,8 @@
     -webkit-appearance: none;
 }
 
-.home-form-section input, button {
+.home-form-section input,
+.home-form-section button {
     height: 10vh;
     width: 100%;
     box-sizing: border-box;

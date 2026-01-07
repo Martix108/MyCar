@@ -1,15 +1,3 @@
-.return-button {
-    background-color: rgba(0, 113, 206, 1);
-    color: white;
-    padding: 1vw 2vh;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: 1.5vw;
-    margin-right: 50px;
-    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
-}
-
 .main-container-add-advertisement {
     display: flex;
     flex-direction: column;
@@ -30,7 +18,9 @@
     gap: 7vw;
 }
 
-.ad-data-left input, button, select {
+.ad-data-left input,
+.ad-data-left button,
+.ad-data-left select {
     height: 10vh;
     width: 40vw;
     box-sizing: border-box;
@@ -47,7 +37,8 @@
     -webkit-appearance: none;
 }
 
-.ad-data-right input, textarea, select {
+.ad-data-right input, textarea,
+.ad-data-right select {
     height: 10vh;
     width: 40vw;
     box-sizing: border-box;

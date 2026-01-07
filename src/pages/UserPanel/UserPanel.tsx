@@ -106,7 +106,9 @@ export default function UserPanel() {
                                 </div>
 
                                 <div className="my-data-change">
-                                    <a href={`/user-ads/${user.id}`}>Pokaż wszystko</a>
+                                    <Link to={`/user-advertisements?id=${user.id}&is_user_ad=1`}>
+                                        Pokaż wszystko
+                                    </Link>
                                 </div>
                             </>
                         ) : (
@@ -132,7 +134,9 @@ export default function UserPanel() {
                                 </div>
 
                                 <div className="my-data-change">
-                                    <a href={`/user-liked/${user.id}`}>Pokaż wszystko</a>
+                                    <Link to={`/user-advertisements?id=${user.id}&is_liked_ad=1`}>
+                                        Pokaż wszystko
+                                    </Link>
                                 </div>
                             </>
                         ) : (
