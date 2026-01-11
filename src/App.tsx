@@ -7,6 +7,7 @@ import ChangeUserData from "./pages/ChangeUserData/ChangeUserData.tsx";
 import AddAdvertisement from "./pages/AddAdvertisement/AddAdvertisement.tsx";
 import UserAdvertisements from "./pages/UserAdvertisements/UserAdvertisements.tsx";
 import AdminPanel from "./pages/AdminPanel/AdminPanel.tsx";
+import AdPage from "./pages/AdPage/AdPage.tsx";
 
 export default function App() {
     return (
@@ -20,6 +21,7 @@ export default function App() {
                 <Route path="/add-advertisement" element={<AddAdvertisement />} />
                 <Route path="/user-advertisements" element={<UserAdvertisements />} />
                 <Route path="/admin-panel" element={<AdminPanel />} />
+                <Route path="/ad-page" element={<AdPage />} />
             </Routes>
     </BrowserRouter>
   );

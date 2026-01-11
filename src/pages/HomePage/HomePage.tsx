@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import "./HomePage.css";
 import Header from "../Header/Header.tsx";
 
@@ -121,7 +121,9 @@ export default function HomePage() {
                     <div className="home-ad-section">
                         <img src={`../../photos/${adOfDay.photo_url}`} alt=""/>
                         <div className="home-ad-label">
-                            <a href={`../../photos/${adOfDay.id}`}>LOSOWE OGŁOSZENIE</a>
+                            <Link to={`/ad-page?id=${adOfDay.id}`}>
+                                LOSOWE OGŁOSZENIE
+                            </Link>
                         </div>
                         <div className="home-ad-description">
                             {adOfDay.brand.toUpperCase()} {adOfDay.model} | {adOfDay.year} | {adOfDay.mileage} km | {adOfDay.price} zł

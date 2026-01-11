@@ -1,0 +1,149 @@
+.auth-button {
+    all: unset;
+    display: inline-block !important;
+    background-color: rgba(0, 113, 206, 1) !important;
+    color: white !important;
+    padding: 0.8vw 2vh !important;
+    text-decoration: none !important;
+    border-radius: 10px !important;
+    font-weight: bold !important;
+    font-size: 1.5vw !important;
+    margin-right: 50px !important;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25) !important;
+    cursor: pointer !important;
+    text-align: center !important;
+}
+
+.ad-button {
+    all: unset;
+    background-color: rgba(134, 221, 41, 1) !important;
+    color: rgb(0, 0, 0) !important;
+    padding: 0.8vw 2vh !important;
+    text-decoration: none !important;
+    border-radius: 10px !important;
+    font-weight: bold !important;
+    font-size: 1.5vw !important;
+    margin-right: 50px !important;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25) !important;
+    cursor: pointer !important;
+}
+
+.main-container-ad-page {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 5vw;
+    gap: 5vw;
+}
+
+.photos, .car-info-ad-page {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 43vw;
+    background-color: rgba(238, 238, 238, 1);
+    padding: 1.25vw;
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+.photos {
+    height: 39vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.car-info-ad-page {
+    height: auto;
+    min-height: 82vh;
+}
+
+.info {
+    margin-top: 4vh;
+    font-size: 1.1vw;
+    width: 43vw;
+    height: auto;
+    min-height: 39vh;
+    background-color: rgba(238, 238, 238, 1);
+    box-shadow: 0 10px 8px rgba(0,0,0,0.25);
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.car-info-title {
+    font-size: 1.7vw;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.car-info-price {
+    font-size: 1.5vw;
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.car-info-details {
+    font-size: 1.25vw;
+    margin-bottom: 70px;
+}
+
+.car-info-seller {
+    font-size: 1vw;
+}
+
+.car-info-seller-map {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1vw;
+}
+
+.car-info-map {
+    align-items: end;
+    width: 17vw;
+    height: 17.5vh;
+}
+
+.ad-slider {
+    display: flex;
+    width: 80%;
+    height: 100%;
+}
+
+.ad-slide-image {
+    width: 100%;
+    height: 35vh;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    color: white;
+    width: 4vw;
+    height: 4vw;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 3vw;
+    font-weight: bold;
+}
+
+.swiper-pagination-bullet {
+    background: white;
+    opacity: 0.6;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+}

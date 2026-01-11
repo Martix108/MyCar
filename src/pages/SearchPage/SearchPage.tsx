@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {useSearchParams} from 'react-router-dom';
+import {Link, useSearchParams} from 'react-router-dom';
 import "./SearchPage.css";
 import Header from "../Header/Header.tsx";
 
@@ -198,7 +198,9 @@ export default function SearchPage() {
                         </div>
                         <div className="car-details">
                             <div className="car-title">
-                                <a href={`/ad/${car.id}`}>{car.title}</a>
+                                <Link to={`/ad-page?id=${car.id}`} className="car-title">
+                                    {car.title}
+                                </Link>
                             </div>
                             <div className="car-info">
                                 {car.mileage.toLocaleString("pl-PL")} km | {car.fuel} | {car.gearbox} | {car.year}
