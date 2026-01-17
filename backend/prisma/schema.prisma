@@ -12,5 +12,127 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
+}
+
+enum Fuel {
+  Benzyna
+  Diesel
+  LPG
+}
+
+enum Gearbox {
+  Automatyczna
+  Manualna
+}
+
+enum BodyType {
+  Coupe
+  Kombi
+  Kompakt
+  Sedan
+  SUV
+}
+
+enum DriveMode {
+  Cztery_na_cztery @map("4x4")
+  Na_przednie_kola @map("Na przednie koła")
+  Na_tylnie_kola   @map("Na tylnie koła")
+}
+
+enum Color {
+  Bialy     @map("Biały")
+  Czarny
+  Srebrny
+  Szary
+  Czerwony
+  Niebieski
+  Granatowy
+  Zielony
+  Zolty     @map("Żółty")
+  Brazowy   @map("Brązowy")
+}
+
+model Brand {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  models   Model[]
+  vehicles Vehicle[]
+}
+
+model Model {
+  id   Int    @id @default(autoincrement())
+  name String
+
+  brandId Int
+  brand   Brand @relation(fields: [brandId], references: [id])
+
+  vehicles Vehicle[]
+}
+
+model Location {
+  id   Int    @id @default(autoincrement())
+  city String
+
+  vehicles Vehicle[]
+}
+
+model User {
+  id          Int     @id @default(autoincrement())
+  email       String  @unique
+  password    String
+  name        String
+  phoneNumber String  @map("phone_number")
+  isAdmin     Boolean @default(false) @map("is_admin")
+
+  vehicles Vehicle[]
+  likes    Like[]
+}
+
+model Vehicle {
+  id          Int       @id @default(autoincrement())
+  price       Int
+  fuel        Fuel
+  mileage     Int
+  gearbox     Gearbox
+  bodyType    BodyType  @map("body_type")
+  year        Int
+  driveMode   DriveMode @map("drive_mode")
+  color       Color
+  title       String
+  description String
+
+  brandId    Int
+  modelId    Int
+  locationId Int
+  userId     Int
+
+  brand    Brand    @relation(fields: [brandId], references: [id])
+  model    Model    @relation(fields: [modelId], references: [id])
+  location Location @relation(fields: [locationId], references: [id])
+  user     User     @relation(fields: [userId], references: [id])
+
+  photos Photo[]
+  likes  Like[]
+}
+
+model Photo {
+  id     Int     @id @default(autoincrement())
+  url    String
+  isMain Boolean @map("is_main")
+
+  vehicleId Int
+  vehicle   Vehicle @relation(fields: [vehicleId], references: [id])
+}
+
+model Like {
+  id Int @id @default(autoincrement())
+
+  userId    Int
+  vehicleId Int
+
+  user    User    @relation(fields: [userId], references: [id])
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id])
+
+  @@unique([userId, vehicleId])
 }
