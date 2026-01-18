@@ -6,37 +6,45 @@ import {
   Patch,
   Param,
   Delete,
+  UseInterceptors,
+  ClassSerializerInterceptor,
 } from '@nestjs/common';
 import { ModelService } from './model.service';
 import { CreateModelDto } from './dto/create-model.dto';
 import { UpdateModelDto } from './dto/update-model.dto';
+import { ModelResponseDto } from './dto/model-response.dto';
 
-@Controller('model')
+@Controller('models')
+@UseInterceptors(ClassSerializerInterceptor)
 export class ModelController {
   constructor(private readonly modelService: ModelService) {}
 
   @Post()
-  create(@Body() createModelDto: CreateModelDto) {
-    return this.modelService.create(createModelDto);
+  async create(@Body() dto: CreateModelDto) {
+    const model = await this.modelService.create(dto);
+    return new ModelResponseDto(model);
   }
 
   @Get()
-  findAll() {
-    return this.modelService.findAll();
+  async findAll() {
+    const models = await this.modelService.findAll();
+    return models.map((m) => new ModelResponseDto(m));
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.modelService.findOne(+id);
+  async findOne(@Param('id') id: string) {
+    const model = await this.modelService.findOne(+id);
+    return new ModelResponseDto(model);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateModelDto: UpdateModelDto) {
-    return this.modelService.update(+id, updateModelDto);
+  async update(@Param('id') id: string, @Body() dto: UpdateModelDto) {
+    const model = await this.modelService.update(+id, dto);
+    return new ModelResponseDto(model);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
+  async remove(@Param('id') id: string) {
     return this.modelService.remove(+id);
   }
 }

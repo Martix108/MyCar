@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateModelDto } from './dto/create-model.dto';
 import { UpdateModelDto } from './dto/update-model.dto';
@@ -7,9 +7,11 @@ import { UpdateModelDto } from './dto/update-model.dto';
 export class ModelService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(createModelDto: CreateModelDto) {
+  async create(dto: CreateModelDto) {
+    //todo sprawdzenie czy brandId istnieje
     return this.prisma.model.create({
-      data: createModelDto,
+      data: dto,
+      include: { brand: true },
     });
   }
 
@@ -20,20 +22,31 @@ export class ModelService {
   }
 
   async findOne(id: number) {
-    return this.prisma.model.findUnique({
+    const model = await this.prisma.model.findUnique({
       where: { id },
+      include: { brand: true },
+    });
+
+    if (!model) {
+      throw new NotFoundException('Model not found');
+    }
+
+    return model;
+  }
+
+  async update(id: number, dto: UpdateModelDto) {
+    await this.findOne(id); // rzuci NotFoundException
+
+    return this.prisma.model.update({
+      where: { id },
+      data: dto,
       include: { brand: true },
     });
   }
 
-  async update(id: number, updateModelDto: UpdateModelDto) {
-    return this.prisma.model.update({
-      where: { id },
-      data: updateModelDto,
-    });
-  }
-
   async remove(id: number) {
+    await this.findOne(id); // rzuci NotFoundException
+
     return this.prisma.model.delete({
       where: { id },
     });
