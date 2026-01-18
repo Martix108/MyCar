@@ -4,6 +4,9 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { UsersModule } from './users/users.module';
 import { ConfigModule } from '@nestjs/config';
+import { VehicleModule } from './vehicle/vehicle.module';
+import { BrandModule } from './brand/brand.module';
+import { ModelModule } from './model/model.module';
 
 @Module({
   imports: [
@@ -13,6 +16,9 @@ import { ConfigModule } from '@nestjs/config';
     }),
     PrismaModule,
     UsersModule,
+    VehicleModule,
+    BrandModule,
+    ModelModule,
   ],
   controllers: [AppController],
   providers: [AppService],
