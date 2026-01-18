@@ -8,6 +8,7 @@ import { VehicleModule } from './vehicle/vehicle.module';
 import { BrandModule } from './brand/brand.module';
 import { ModelModule } from './model/model.module';
 import { AuthModule } from './auth/auth.module';
+import { PhotoModule } from './photo/photo.module';
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { AuthModule } from './auth/auth.module';
     BrandModule,
     ModelModule,
     AuthModule,
+    PhotoModule,
   ],
   controllers: [AppController],
   providers: [AppService],
