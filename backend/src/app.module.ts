@@ -7,6 +7,7 @@ import { ConfigModule } from '@nestjs/config';
 import { VehicleModule } from './vehicle/vehicle.module';
 import { BrandModule } from './brand/brand.module';
 import { ModelModule } from './model/model.module';
+import { AuthModule } from './auth/auth.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ModelModule } from './model/model.module';
     VehicleModule,
     BrandModule,
     ModelModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
