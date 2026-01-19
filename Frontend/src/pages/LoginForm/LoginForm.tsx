@@ -1,68 +1,81 @@
-import {useState} from "react";
-import "./LoginForm.css";
-import Header from "../Header/Header.tsx";
+import { useState } from 'react'
+import "./LoginForm.css"
+import Header from "../Header/Header.tsx"
+import { useAuth } from '../../hooks/useAuth'
+import type { LoginCredentials, RegisterData } from '../../types'
 
 export default function LoginForm() {
-    const [loginEmail, setLoginEmail] = useState("");
-    const [loginPassword, setLoginPassword] = useState("");
-    const [loginError, setLoginError] = useState("");
+    const { login, register } = useAuth()
 
-    const [regEmail, setRegEmail] = useState("");
-    const [regPassword, setRegPassword] = useState("");
-    const [regName, setRegName] = useState("");
-    const [regPhone, setRegPhone] = useState("");
-    const [regError, setRegError] = useState("");
-    const [regSuccess, setRegSuccess] = useState("");
+    const [loginEmail, setLoginEmail] = useState('')
+    const [loginPassword, setLoginPassword] = useState('')
+    const [loginError, setLoginError] = useState('')
 
+    const [regEmail, setRegEmail] = useState('')
+    const [regPassword, setRegPassword] = useState('')
+    const [regName, setRegName] = useState('')
+    const [regPhone, setRegPhone] = useState('')
+    const [regError, setRegError] = useState('')
+    const [regSuccess, setRegSuccess] = useState('')
 
-    const handleLogin = (e: React.FormEvent) => {
-        e.preventDefault();
+    // --- LOGOWANIE ---
+    const handleLogin = async (e: React.FormEvent) => {
+        e.preventDefault()
         if (!loginEmail || !loginPassword) {
-            setLoginError("Wszystkie pola muszą być wypełnione");
-            return;
+            setLoginError('Wszystkie pola muszą być wypełnione')
+            return
         }
 
-        if (loginEmail === "test@test.pl" && loginPassword === "123456") {
-            setLoginError("");
-            alert("Zalogowano pomyślnie! (tu będzie przekierowanie)");
-        } else {
-            setLoginError("Nieprawidłowy email lub hasło.");
+        try {
+            await login({ email: loginEmail, password: loginPassword } as LoginCredentials)
+            setLoginError('')
+            alert('Zalogowano pomyślnie!')
+        } catch (err: any) {
+            console.error(err)
+            setLoginError(err?.response?.data?.message || 'Nieprawidłowy email lub hasło')
         }
-    };
+    }
 
-    const handleRegister = (e: React.FormEvent) => {
-        e.preventDefault();
-
+    // --- REJESTRACJA ---
+    const handleRegister = async (e: React.FormEvent) => {
+        e.preventDefault()
         if (!regEmail || !regPassword || !regName || !regPhone) {
-            setRegError("Wszystkie pola rejestracji muszą być wypełnione");
-            setRegSuccess("");
-            return;
+            setRegError('Wszystkie pola rejestracji muszą być wypełnione')
+            setRegSuccess('')
+            return
         }
-
         if (!/^\S+@\S+\.\S+$/.test(regEmail)) {
-            setRegError("Nieprawidłowy format adresu e-mail.");
-            setRegSuccess("");
-            return;
+            setRegError('Nieprawidłowy format adresu e-mail.')
+            setRegSuccess('')
+            return
         }
-
         if (!/^[0-9]{9}$/.test(regPhone)) {
-            setRegError("Numer telefonu musi zawierać dokładnie 9 cyfr.");
-            setRegSuccess("");
-            return;
+            setRegError('Numer telefonu musi zawierać dokładnie 9 cyfr.')
+            setRegSuccess('')
+            return
         }
 
-        // Symulacja rejestracji
-        setRegError("");
-        setRegSuccess("Rejestracja zakończona sukcesem.");
-    };
-
+        try {
+            const data: RegisterData = { email: regEmail, password: regPassword, name: regName, phoneNumber: regPhone }
+            await register(data)
+            setRegError('')
+            setRegSuccess('Rejestracja zakończona sukcesem.')
+            setRegEmail('')
+            setRegPassword('')
+            setRegName('')
+            setRegPhone('')
+        } catch (err: any) {
+            console.error(err)
+            setRegError(err?.response?.data?.message || 'Błąd rejestracji')
+            setRegSuccess('')
+        }
+    }
 
     return (
         <>
             <Header />
-
             <div className="main-container">
-                {/*LOGOWANIE*/}
+                {/* LOGOWANIE */}
                 <form className="login" onSubmit={handleLogin}>
                     <div className="login-title">ZALOGUJ SIĘ</div>
                     <input type="text" placeholder="EMAIL:" className="login-text" value={loginEmail} onChange={(e) => setLoginEmail(e.target.value)} required />
@@ -73,7 +86,7 @@ export default function LoginForm() {
                     </div>
                 </form>
 
-                {/*REJESTRACJA*/}
+                {/* REJESTRACJA */}
                 <form className="register" onSubmit={handleRegister}>
                     <div className="login-title">ZAREJESTRUJ SIĘ</div>
                     <input type="text" placeholder="EMAIL:" className="login-text" value={regEmail} onChange={(e) => setRegEmail(e.target.value)} required/>
@@ -88,5 +101,5 @@ export default function LoginForm() {
                 </form>
             </div>
         </>
-    );
+    )
 }
