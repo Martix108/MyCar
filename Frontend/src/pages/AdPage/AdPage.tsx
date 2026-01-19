@@ -5,37 +5,16 @@ import { Navigation, Pagination } from "swiper/modules";
 import Header from "../Header/Header";
 import 'swiper/swiper-bundle.css';
 import "./AdPage.css";
-
-interface Ad {
-    id: number;
-    title: string;
-    description: string;
-    price: number;
-    mileage: number;
-    year: number;
-    fuel: string;
-    gearbox: string;
-    body_type: string;
-    drive_mode: string;
-    color: string;
-    brand_name: string;
-    model_name: string;
-    user_name: string;
-    phone_number: string;
-    location: string;
-}
-
-interface ApiResponse {
-    ad: Ad;
-    photos: string[];
-}
+import { vehicleApi, photoApi } from "../../api";
+import type { Vehicle, Photo } from "../../types";
 
 export default function AdPage() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const adId = searchParams.get("id");
 
-    const [data, setData] = useState<ApiResponse | null>(null);
+    const [adData, setAdData] = useState<Vehicle | null>(null);
+    const [photoUrls, setPhotoUrls] = useState<string[]>([]);
     const [error, setError] = useState<string>("");
 
     useEffect(() => {
@@ -44,19 +23,38 @@ export default function AdPage() {
             return;
         }
 
-        fetch(`http://localhost/Jancur-Projekt/get_ad.php?id=${adId}`)
-            .then((res) => res.json())
-            .then((json) => {
-                if (json.error) setError(json.error);
-                else setData(json);
-            })
-            .catch(() => setError("Błąd pobierania ogłoszenia"));
+        async function fetchAdAndPhotos() {
+            try {
+                //Pobierz dane ogłoszenia
+                const ad: Vehicle = await vehicleApi.getById(Number(adId));
+                setAdData(ad);
+
+                // Pobierz listę zdjęć w JSON
+                const photos: Photo[] = await photoApi.getAll(ad.id);
+
+                // Pobierz każdy plik jako Blob i utwórz ObjectURL
+                const urls = await Promise.all(
+                    photos.map(async (photo) => {
+                        const response = await fetch(photoApi.getUrl(ad.id, photo.id));
+                        const blob = await response.blob();
+                        return URL.createObjectURL(blob);
+                    })
+                );
+
+                setPhotoUrls(urls);
+            } catch (err) {
+                console.error(err);
+                setError("Błąd pobierania ogłoszenia lub zdjęć");
+            }
+        }
+
+        fetchAdAndPhotos();
     }, [adId, navigate]);
 
     if (error) return <div>{error}</div>;
-    if (!data) return <div>Ładowanie...</div>;
+    if (!adData) return <div>Ładowanie...</div>;
 
-    const { ad, photos } = data;
+    const ad = adData;
 
     return (
         <>
@@ -74,10 +72,10 @@ export default function AdPage() {
                                 spaceBetween={10}
                                 slidesPerView={1}
                             >
-                                {photos.map((photo, i) => (
+                                {photoUrls.map((src, i) => (
                                     <SwiperSlide key={i}>
                                         <img
-                                            src={`../../photos/${photo}`}
+                                            src={src}
                                             alt={`Zdjęcie ${i + 1}`}
                                             className="ad-slide-image"
                                         />
@@ -88,9 +86,7 @@ export default function AdPage() {
                     </div>
 
                     {/* Opis */}
-                    <div className="info">
-                        {ad.description}
-                    </div>
+                    <div className="info">{ad.description}</div>
                 </div>
 
                 {/* Informacje o pojeździe */}
@@ -101,29 +97,28 @@ export default function AdPage() {
                     </div>
 
                     <div className="car-info-details">
-                        <b>Marka:</b> {ad.brand_name} <br />
-                        <b>Model:</b> {ad.model_name} <br />
+                        <b>Marka:</b> {ad.brand.name} <br />
+                        <b>Model:</b> {ad.model.name} <br />
                         <b>Przebieg:</b> {ad.mileage.toLocaleString("pl-PL")} km <br />
                         <b>Rok produkcji:</b> {ad.year} <br />
                         <b>Paliwo:</b> {ad.fuel} <br />
                         <b>Skrzynia biegów:</b> {ad.gearbox} <br />
-                        <b>Typ nadwozia:</b> {ad.body_type} <br />
-                        <b>Napęd:</b> {ad.drive_mode} <br />
+                        <b>Typ nadwozia:</b> {ad.bodyType} <br />
+                        <b>Napęd:</b> {ad.driveMode} <br />
                         <b>Kolor:</b> {ad.color} <br />
                     </div>
 
                     {/* Sprzedawca + mapa */}
                     <div className="car-info-seller-map">
                         <div className="car-info-seller">
-                            {ad.user_name} | {ad.location} <br />
-                            {ad.phone_number}
+                            {ad.user.name} | {ad.location.city} <br />
                         </div>
                         <div className="car-info-map">
                             <iframe
                                 width="100%"
                                 height="100%"
                                 src={`https://www.google.com/maps?q=${encodeURIComponent(
-                                    ad.location
+                                    ad.location.city
                                 )}&output=embed`}
                                 style={{ border: 0, overflow: "hidden" }}
                             />

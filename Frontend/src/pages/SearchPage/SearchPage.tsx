@@ -177,14 +177,14 @@ export default function SearchPage() {
                                 </Link>
                             </div>
                             <div className="car-info">
-                                {car.mileage?.toLocaleString("pl-PL") || '-'} km | {car.fuel || '-'} | {car.gearbox || '-'} | {car.year || '-'}
+                                {car.mileage.toLocaleString("pl-PL")} km | {car.fuel} | {car.gearbox} | {car.year}
                             </div>
                             <div className="car-location">
-                                {car.user?.name || '-'} | {car.location?.city || '-'}
+                                {car.user.name} | {car.location.city}
                             </div>
                         </div>
                         <div className="price">
-                            {car.price?.toLocaleString("pl-PL") || '-'} zł
+                            {car.price.toLocaleString("pl-PL")} zł
                         </div>
                     </div>
                 ))}

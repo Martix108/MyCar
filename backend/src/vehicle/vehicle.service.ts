@@ -42,6 +42,9 @@ export class VehicleService {
         photos: {
           where: { isMain: true },
         },
+        user: {
+          select: { id: true, name: true }, // <-- dodane
+        },
       },
     });
   }
@@ -94,6 +97,7 @@ export class VehicleService {
         location: true,
         photos: true,
         likes: true,
+        user: { select: { id: true, name: true } },
       },
     });
 
