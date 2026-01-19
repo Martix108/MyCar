@@ -64,6 +64,14 @@ export class UsersService {
   }
 
   async remove(id: number) {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+    });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
     return this.prisma.user.delete({
       where: { id },
     });
