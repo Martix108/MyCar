@@ -116,4 +116,22 @@ export class PhotoService {
     if (!mainPhoto) throw new NotFoundException('Main photo not found');
     return mainPhoto;
   }
+
+  async getPhotoPath(photoId: number): Promise<string> {
+    const photo = await this.prisma.photo.findUnique({
+      where: { id: photoId },
+    });
+    if (!photo) throw new NotFoundException('Photo not found');
+
+    const filePath = path.join(process.cwd(), photo.url);
+
+    // upewnienie się, że plik istnieje
+    try {
+      await fs.access(filePath);
+    } catch {
+      throw new NotFoundException('Photo file not found');
+    }
+
+    return filePath;
+  }
 }

@@ -8,6 +8,7 @@ import {
   UseGuards,
   ClassSerializerInterceptor,
   ParseIntPipe,
+  Query,
 } from '@nestjs/common';
 import { ModelService } from './model.service';
 import { CreateModelDto } from './dto/create-model.dto';
@@ -28,8 +29,10 @@ export class ModelController {
   }
 
   @Get()
-  async findAll() {
-    const models = await this.modelService.findAll();
+  async findAll(@Query('brandId') brandId?: string) {
+    const models = await this.modelService.findAll(
+      brandId ? Number(brandId) : undefined,
+    );
     return models.map((m) => new ModelResponseDto(m));
   }
 

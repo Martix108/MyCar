@@ -33,6 +33,11 @@ export class VehicleController {
     return this.vehicleService.findAll();
   }
 
+  @Get('random')
+  async getRandom() {
+    return this.vehicleService.findRandom();
+  }
+
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.vehicleService.findOne(id);

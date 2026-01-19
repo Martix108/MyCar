@@ -39,13 +39,18 @@ export class ModelService {
     });
   }
 
-  async findAll() {
-    return this.prisma.model.findMany({
+  async findAll(brandId?: number) {
+    const models = await this.prisma.model.findMany({
+      where: brandId ? { brandId } : undefined,
       include: { brand: true },
-      orderBy: {
-        name: 'asc',
-      },
+      orderBy: { name: 'asc' },
     });
+
+    if (brandId && models.length === 0) {
+      throw new NotFoundException('No models found for this brand');
+    }
+
+    return models;
   }
 
   async findOne(id: number) {

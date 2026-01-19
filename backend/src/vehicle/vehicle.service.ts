@@ -1,8 +1,8 @@
 import {
+  BadRequestException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
-  ForbiddenException,
-  BadRequestException,
 } from '@nestjs/common';
 import { CreateVehicleDto } from './dto/create-vehicle.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
@@ -44,6 +44,45 @@ export class VehicleService {
         },
       },
     });
+  }
+
+  async findRandom() {
+    const count = await this.prisma.vehicle.count();
+
+    if (count === 0) {
+      throw new NotFoundException('No vehicles found');
+    }
+
+    const randomIndex = Math.floor(Math.random() * count);
+
+    const vehicle = await this.prisma.vehicle.findFirst({
+      skip: randomIndex,
+      include: {
+        brand: true,
+        model: true,
+        location: true,
+        photos: {
+          where: { isMain: true },
+        },
+      },
+    });
+
+    if (!vehicle) {
+      throw new NotFoundException('Vehicle not found');
+    }
+
+    // Wyciągamy główne zdjęcie
+    const mainPhoto = vehicle.photos[0];
+
+    return {
+      id: vehicle.id,
+      price: vehicle.price,
+      mileage: vehicle.mileage,
+      year: vehicle.year,
+      mainPhotoId: mainPhoto?.id || null,
+      brand: vehicle.brand,
+      model: vehicle.model,
+    };
   }
 
   async findOne(id: number) {

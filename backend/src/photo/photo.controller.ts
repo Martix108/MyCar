@@ -5,6 +5,7 @@ import {
   Param,
   ParseIntPipe,
   Post,
+  StreamableFile,
   UploadedFiles,
   UseGuards,
   UseInterceptors,
@@ -14,13 +15,15 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { FilesInterceptor } from '@nestjs/platform-express';
 import { ImageUploadPipe } from './pipes/image-upload.pipe';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { createReadStream } from 'fs';
+import mime from 'mime-types';
 
-@Controller('vehicle/:vehicleId/photos')
-@UseGuards(JwtAuthGuard)
+@Controller('vehicles/:vehicleId/photos')
 export class PhotoController {
   constructor(private readonly photoService: PhotoService) {}
 
   @Post()
+  @UseGuards(JwtAuthGuard)
   @UseInterceptors(FilesInterceptor('files', 10))
   async uploadPhotos(
     @Param('vehicleId', ParseIntPipe) vehicleId: number,
@@ -31,6 +34,7 @@ export class PhotoController {
   }
 
   @Delete()
+  @UseGuards(JwtAuthGuard)
   async deleteAllPhotosForVehicle(
     @Param('vehicleId', ParseIntPipe) vehicleId: number,
     @CurrentUser() user: Express.RequestUser,
@@ -47,5 +51,17 @@ export class PhotoController {
   @Get('main')
   async getMainPhoto(@Param('vehicleId', ParseIntPipe) vehicleId: number) {
     return this.photoService.getMainPhoto(vehicleId);
+  }
+
+  @Get(':id')
+  async getPhoto(
+    @Param('id', ParseIntPipe) id: number,
+  ): Promise<StreamableFile> {
+    const filePath = await this.photoService.getPhotoPath(id); // pełna ścieżka z PhotoService
+    const fileStream = createReadStream(filePath);
+
+    return new StreamableFile(fileStream, {
+      type: mime.lookup(filePath) || 'application/octet-stream',
+    });
   }
 }
