@@ -5,6 +5,7 @@ import type { StringValue } from 'ms';
 
 export interface JwtPayload {
   sub: number;
+  isAdmin: boolean;
   exp?: number;
 }
 
@@ -21,10 +22,11 @@ export class JwtAuthService {
   /**
    * Generuje access token (krótkotrwały)
    * @param userId - ID użytkownika
+   * @param isAdmin
    * @returns JWT access token
    */
-  async generateAccessToken(userId: number): Promise<string> {
-    const payload = { sub: userId };
+  async generateAccessToken(userId: number, isAdmin: boolean): Promise<string> {
+    const payload = { sub: userId, isAdmin };
     const secret = this.configService.get<string>('JWT_SECRET')!;
     const expiresIn = this.configService.get<StringValue>(
       'JWT_ACCESS_EXPIRATION',

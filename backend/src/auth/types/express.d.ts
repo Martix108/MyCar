@@ -11,6 +11,7 @@ declare global {
      */
     interface RequestUser {
       userId: number;
+      isAdmin: boolean;
     }
 
     interface AppCookies {

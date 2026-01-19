@@ -34,6 +34,7 @@ export class JwtAuthGuard implements CanActivate {
       // Dodaj informacje o użytkowniku do request
       request.user = {
         userId: payload.sub,
+        isAdmin: payload.isAdmin,
       };
 
       return true;

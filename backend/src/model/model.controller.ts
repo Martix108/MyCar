@@ -3,16 +3,17 @@ import {
   Get,
   Post,
   Body,
-  Patch,
   Param,
-  Delete,
   UseInterceptors,
+  UseGuards,
   ClassSerializerInterceptor,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { ModelService } from './model.service';
 import { CreateModelDto } from './dto/create-model.dto';
-import { UpdateModelDto } from './dto/update-model.dto';
 import { ModelResponseDto } from './dto/model-response.dto';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { AdminGuard } from '../auth/guards/admin.guard';
 
 @Controller('models')
 @UseInterceptors(ClassSerializerInterceptor)
@@ -20,6 +21,7 @@ export class ModelController {
   constructor(private readonly modelService: ModelService) {}
 
   @Post()
+  @UseGuards(JwtAuthGuard, AdminGuard)
   async create(@Body() dto: CreateModelDto) {
     const model = await this.modelService.create(dto);
     return new ModelResponseDto(model);
@@ -32,19 +34,8 @@ export class ModelController {
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
-    const model = await this.modelService.findOne(+id);
+  async findOne(@Param('id', ParseIntPipe) id: number) {
+    const model = await this.modelService.findOne(id);
     return new ModelResponseDto(model);
-  }
-
-  @Patch(':id')
-  async update(@Param('id') id: string, @Body() dto: UpdateModelDto) {
-    const model = await this.modelService.update(+id, dto);
-    return new ModelResponseDto(model);
-  }
-
-  @Delete(':id')
-  async remove(@Param('id') id: string) {
-    return this.modelService.remove(+id);
   }
 }

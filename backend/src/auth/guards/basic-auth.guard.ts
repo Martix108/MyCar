@@ -36,6 +36,7 @@ export class BasicAuthGuard implements CanActivate {
 
     request.user = {
       userId: user.id,
+      isAdmin: user.isAdmin,
     };
 
     return true;

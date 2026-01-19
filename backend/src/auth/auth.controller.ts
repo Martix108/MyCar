@@ -65,10 +65,13 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
   ): Promise<{ message: string }> {
     // BasicAuthGuard ustawił req.user
-    const userId = req.user!.userId;
+    const { userId, isAdmin } = req.user!;
 
     // Wygeneruj JWT access token
-    const accessToken = await this.jwtAuthService.generateAccessToken(userId);
+    const accessToken = await this.jwtAuthService.generateAccessToken(
+      userId,
+      isAdmin,
+    );
 
     // Ustaw cookie z odpowiednimi flagami bezpieczeństwa
     const isProduction = this.configService.get('NODE_ENV') === 'production';
