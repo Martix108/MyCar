@@ -10,8 +10,15 @@ import { HomeSearchForm } from '../../components/HomePage/HomePageSearchForm'
 import { RandomAd } from '../../components/HomePage/HomePageRandomAd'
 
 export default function HomePage() {
-    const [selectedBrand, setSelectedBrand] = useState('')
     const navigate = useNavigate()
+
+    const [selectedBrand, setSelectedBrand] = useState('')
+    const [selectedModel, setSelectedModel] = useState('')
+    const [priceFrom, setPriceFrom] = useState('')
+    const [priceTo, setPriceTo] = useState('')
+    const [fuel, setFuel] = useState('')
+    const [mileageFrom, setMileageFrom] = useState('')
+    const [mileageTo, setMileageTo] = useState('')
 
     const brands = useBrands()
     const models = useModels(selectedBrand)
@@ -19,7 +26,21 @@ export default function HomePage() {
 
     const handleSearch = (e: React.FormEvent) => {
         e.preventDefault()
-        navigate('/wyszukiwarka')
+
+        const params = new URLSearchParams()
+
+        if (selectedBrand) params.set('brandId', selectedBrand)
+        if (selectedModel) params.set('modelId', selectedModel)
+
+        if (priceFrom) params.set('priceFrom', priceFrom)
+        if (priceTo) params.set('priceTo', priceTo)
+
+        if (mileageFrom) params.set('mileageFrom', mileageFrom)
+        if (mileageTo) params.set('mileageTo', mileageTo)
+
+        if (fuel) params.set('fuel', fuel)
+
+        navigate(`/wyszukiwarka?${params.toString()}`)
     }
 
     return (
@@ -30,7 +51,19 @@ export default function HomePage() {
                     brands={brands}
                     models={models}
                     selectedBrand={selectedBrand}
+                    selectedModel={selectedModel}
+                    priceFrom={priceFrom}
+                    priceTo={priceTo}
+                    fuel={fuel}
+                    mileageFrom={mileageFrom}
+                    mileageTo={mileageTo}
                     onBrandChange={setSelectedBrand}
+                    onModelChange={setSelectedModel}
+                    onPriceFromChange={setPriceFrom}
+                    onPriceToChange={setPriceTo}
+                    onFuelChange={setFuel}
+                    onMileageFromChange={setMileageFrom}
+                    onMileageToChange={setMileageTo}
                     onSubmit={handleSearch}
                 />
 
