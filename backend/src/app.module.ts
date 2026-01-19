@@ -9,6 +9,7 @@ import { BrandModule } from './brand/brand.module';
 import { ModelModule } from './model/model.module';
 import { AuthModule } from './auth/auth.module';
 import { PhotoModule } from './photo/photo.module';
+import { LocationModule } from './location/location.module';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { PhotoModule } from './photo/photo.module';
     ModelModule,
     AuthModule,
     PhotoModule,
+    LocationModule,
   ],
   controllers: [AppController],
   providers: [AppService],
