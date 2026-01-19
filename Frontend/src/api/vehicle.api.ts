@@ -25,4 +25,8 @@ export const vehicleApi = {
     // Usuń pojazd (tylko zalogowany właściciel)
     remove: (id: number): Promise<void> =>
         apiClient.delete(`/vehicles/${id}`),
+
+    // Wyszukaj
+    search: (query: string): Promise<Vehicle[]> =>
+        apiClient.get(`/vehicles/search?${query}`),
 }

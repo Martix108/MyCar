@@ -2,34 +2,9 @@ import {useEffect, useState} from "react";
 import {Link, useSearchParams} from 'react-router-dom';
 import "./SearchPage.css";
 import Header from "../Header/Header.tsx";
+import {brandApi, modelApi, locationApi, vehicleApi, photoApi} from "../../api";
+import type { Brand, Model, Location, Vehicle } from "../../types";
 
-interface Brand {
-    id: number;
-    name: string;
-}
-
-interface Model {
-    id: number;
-    name: string;
-}
-
-interface Location {
-    id: number;
-    city: string;
-}
-
-interface Vehicle {
-    id: number;
-    title: string;
-    price: number;
-    mileage: number;
-    fuel: string;
-    gearbox: string;
-    year: number;
-    user_name: string;
-    location: string;
-    photo_url: string;
-}
 
 export default function SearchPage() {
     const [brands, setBrands] = useState<Brand[]>([]);
@@ -56,38 +31,30 @@ export default function SearchPage() {
 
     //Pobieranie Marek
     useEffect(() => {
-        fetch("http://localhost/Jancur-Projekt/get_brands.php")
-            .then((res) => res.json())
-            .then((data) => setBrands(data));
+        brandApi.getAll().then(setBrands).catch(console.error);
     }, []);
-
 
     //Pobieranie Modeli
     useEffect(() => {
-        if(!brand) {
-            setModels([]);
-            return;
-        }
-
-        fetch(`http://localhost/Jancur-Projekt/get_models.php?brand_id=${brand}`)
-            .then((res) => res.json())
-            .then((data) => setModels(data));
+        if (!brand) return setModels([]);
+        modelApi.getByBrand(Number(brand)).then(setModels).catch(console.error);
     }, [brand]);
 
 
     //Pobieranie Lokalizacji
     useEffect(() => {
-        fetch("http://localhost/Jancur-Projekt/get_locations.php")
-            .then(res => res.json())
-            .then((data) => setLocations(data));
+        locationApi.getAll().then(setLocations).catch(console.error);
     }, []);
 
 
     //Wyniki wyszukiwania
     useEffect(() => {
-        fetch("http://localhost/Jancur-Projekt/search_vehicle.php?" + searchParams.toString())
-            .then((res) => res.json())
-            .then((data) => setResults(data));
+        const query = new URLSearchParams(searchParams).toString();
+        if (!query) {
+            vehicleApi.getAll().then(setResults).catch(console.error);
+        } else {
+            vehicleApi.search(query).then(setResults).catch(console.error);
+        }
     }, [searchParams]);
 
 
@@ -194,7 +161,14 @@ export default function SearchPage() {
                 {results.map(car => (
                     <div className="card" key={car.id}>
                         <div>
-                            <img src={car.photo_url ? `../../photos/${car.photo_url}` : "../assets/Logo-strony.png"} alt={car.title} />
+                            <img
+                                src={
+                                    car.photos?.[0]?.id
+                                        ? photoApi.getUrl(car.id, car.photos[0].id)
+                                        : "../assets/Logo-strony.png"
+                                }
+                                alt={car.title}
+                            />
                         </div>
                         <div className="car-details">
                             <div className="car-title">
@@ -203,14 +177,14 @@ export default function SearchPage() {
                                 </Link>
                             </div>
                             <div className="car-info">
-                                {car.mileage.toLocaleString("pl-PL")} km | {car.fuel} | {car.gearbox} | {car.year}
+                                {car.mileage?.toLocaleString("pl-PL") || '-'} km | {car.fuel || '-'} | {car.gearbox || '-'} | {car.year || '-'}
                             </div>
                             <div className="car-location">
-                                {car.user_name} | {car.location}
+                                {car.user?.name || '-'} | {car.location?.city || '-'}
                             </div>
                         </div>
                         <div className="price">
-                            {car.price.toLocaleString("pl-PL")} zł
+                            {car.price?.toLocaleString("pl-PL") || '-'} zł
                         </div>
                     </div>
                 ))}
