@@ -14,7 +14,7 @@ export function useSearchParamsState() {
             next.delete(key)
         }
 
-        setSearchParams(next)
+        setSearchParams(next, {replace: true})
     }
 
     const clear = () => {

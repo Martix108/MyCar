@@ -1,4 +1,4 @@
-import { IsOptional, IsInt, IsEnum, IsString } from 'class-validator';
+import { IsOptional, IsInt, IsEnum } from 'class-validator';
 import { Type } from 'class-transformer';
 import {
   Fuel,

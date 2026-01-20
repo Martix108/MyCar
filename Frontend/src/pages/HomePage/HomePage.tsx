@@ -40,7 +40,7 @@ export default function HomePage() {
 
         if (fuel) params.set('fuel', fuel)
 
-        navigate(`/wyszukiwarka?${params.toString()}`)
+        navigate(`/search-page?${params.toString()}`)
     }
 
     return (

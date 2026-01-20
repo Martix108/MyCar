@@ -113,7 +113,7 @@ export function useAddAdvertisementForm() {
                 await photoApi.upload(newVehicle.id, Array.from(photos));
             }
 
-            navigate(`/userpanel`);
+            navigate(`/user-panel`);
         } catch (err: unknown) {
             console.error(err);
             setError(err instanceof Error ? err.message : "Błąd dodawania ogłoszenia");

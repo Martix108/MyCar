@@ -118,7 +118,7 @@ export function SearchFilters({ brands, models, locations, get, set, clear }: Pr
                 onChange={v => set("color", v)}
             />
 
-            <div className="form-button">
+            <div className="form-button-search">
                 <button type="button" onClick={clear}>
                     WYCZYŚĆ
                 </button>

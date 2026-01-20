@@ -13,7 +13,7 @@ export default function Header() {
         navigate("/");
     };
 
-    const hideUserPanelButton = location.pathname === "/userpanel";
+    const hideUserPanelButton = location.pathname === "/user-panel";
 
     return (
         <header>
@@ -32,7 +32,7 @@ export default function Header() {
                         )}
 
                         {!hideUserPanelButton && (
-                            <Link to="/userpanel" className="auth-button">
+                            <Link to="/user-panel" className="auth-button">
                                 Panel Użytkownika
                             </Link>
                         )}
@@ -49,7 +49,7 @@ export default function Header() {
 
                     </>
                 ) : (
-                    <Link to="/logowanie" className="auth-button">
+                    <Link to="/login" className="auth-button">
                         Zaloguj się | Zarejestruj się
                     </Link>
                 )}
