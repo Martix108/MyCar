@@ -1,92 +1,62 @@
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../Header/Header";
 import "./AdminPanel.css";
-
-interface Brand {
-    id: number;
-    name: string;
-}
-
-interface User {
-    id: number;
-    email: string;
-}
-
-interface ApiResponse {
-    success: boolean;
-    message: string;
-}
+import { useBrands } from "../../hooks/useBrands.ts";
+import { useAuth } from "../../hooks/useAuth.ts";
+import { brandApi, modelApi, locationApi } from "../../api";
 
 export default function AdminPanel() {
-    const [brands, setBrands] = useState<Brand[]>([]);
-    const [users, setUsers] = useState<User[]>([]);
+    const { user, isLoading } = useAuth();
+    const navigate = useNavigate();
+
+    const brands = useBrands();
+    const [selectedBrand, setSelectedBrand] = useState("");
 
     const [brandName, setBrandName] = useState("");
     const [modelName, setModelName] = useState("");
-    const [selectedBrand, setSelectedBrand] = useState("");
     const [location, setLocation] = useState("");
-    const [adminUser, setAdminUser] = useState("");
 
-    // pobranie marek i userów
     useEffect(() => {
-        fetch("http://localhost/Jancur-Projekt/admin/get_admin_data.php")
-            .then(res => res.json())
-            .then(data => {
-                setBrands(data.brands);
-                setUsers(data.users);
-            });
-    }, []);
+        if (!isLoading) {
+            if (!user || !user.isAdmin) {
+                // niezalogowany lub brak uprawnień
+                navigate("/", { replace: true });
+            }
+        }
+    }, [user, isLoading, navigate]);
 
-    const postData = async <T extends object>(
-        url: string,
-        body: T
-    ): Promise<boolean> => {
-        const res = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            credentials: "include",
-            body: JSON.stringify(body),
-        });
-
-        const data: ApiResponse = await res.json();
-        alert(data.message);
-        return data.success;
+    const postData = async (action: () => Promise<unknown>, successMsg: string) => {
+        try {
+            await action();
+            alert(successMsg);
+            // odświeżenie danych
+            window.location.reload();
+        } catch (err: any) {
+            console.error(err);
+            alert(err?.response?.data?.message || "Wystąpił błąd");
+        }
     };
 
     const addBrand = async () => {
         if (!brandName) return;
-        const ok = await postData(
-            "http://localhost/Jancur-Projekt/admin/add_brand.php",
-            { brand: brandName }
-        );
-        if (ok) window.location.reload();
+        await postData(() => brandApi.create({ name: brandName }), "Marka dodana!");
     };
 
     const addModel = async () => {
         if (!selectedBrand || !modelName) return;
-        const ok = await postData(
-            "http://localhost/Jancur-Projekt/admin/add_model.php",
-            { brand_id: selectedBrand, model: modelName }
+        await postData(
+            () => modelApi.create({ brandId: Number(selectedBrand), name: modelName }),
+            "Model dodany!"
         );
-        if (ok) window.location.reload();
     };
 
     const addLocation = async () => {
         if (!location) return;
-        const ok = await postData(
-            "http://localhost/Jancur-Projekt/admin/add_location.php",
-            { location }
+        await postData(
+            () => locationApi.create({ city: location }),
+            "Lokalizacja dodana!"
         );
-        if (ok) window.location.reload();
-    };
-
-    const makeAdmin = async () => {
-        if (!adminUser) return;
-        const ok = await postData(
-            "http://localhost/Jancur-Projekt/admin/make_admin.php",
-            { user_id: adminUser }
-        );
-        if (ok) window.location.reload();
     };
 
     return (
@@ -94,22 +64,21 @@ export default function AdminPanel() {
             <Header />
 
             <div className="main-container-admin">
-                {/* DODAJ MARKĘ */}
+                {/* Dodawanie marki */}
                 <div className="text-title">DODAJ MARKĘ:</div>
                 <form
                     className="form-single"
-                    onSubmit={e => {
+                    onSubmit={(e) => {
                         e.preventDefault();
-                        addBrand();
+                        void addBrand();
                     }}
                 >
                     <input
                         type="text"
-                        name="brand"
+                        placeholder="MARKA"
                         className="main-container-input-single"
-                        placeholder="MARKA:"
                         value={brandName}
-                        onChange={e => setBrandName(e.target.value)}
+                        onChange={(e) => setBrandName(e.target.value)}
                         required
                     />
                     <div className="form-button-admin">
@@ -119,25 +88,24 @@ export default function AdminPanel() {
                     </div>
                 </form>
 
-                {/* DODAJ MODEL */}
+                {/* Dodawanie modelu */}
                 <div className="text-title">DODAJ MODEL:</div>
                 <form
                     className="form-double"
-                    onSubmit={e => {
+                    onSubmit={(e) => {
                         e.preventDefault();
-                        addModel();
+                        void addModel();
                     }}
                 >
                     <div className="form-double-input">
                         <select
-                            name="brand"
-                            className="main-container-input-double"
                             value={selectedBrand}
-                            onChange={e => setSelectedBrand(e.target.value)}
+                            onChange={(e) => setSelectedBrand(e.target.value)}
+                            className="main-container-input-double"
                             required
                         >
-                            <option value="">MARKA POJAZDU:</option>
-                            {brands.map(b => (
+                            <option value="">WYBIERZ MARKĘ</option>
+                            {brands.map((b) => (
                                 <option key={b.id} value={b.id}>
                                     {b.name}
                                 </option>
@@ -146,11 +114,10 @@ export default function AdminPanel() {
 
                         <input
                             type="text"
-                            name="model"
+                            placeholder="MODEL"
                             className="main-container-input-double"
-                            placeholder="MODEL:"
                             value={modelName}
-                            onChange={e => setModelName(e.target.value)}
+                            onChange={(e) => setModelName(e.target.value)}
                             required
                         />
                     </div>
@@ -161,57 +128,26 @@ export default function AdminPanel() {
                     </div>
                 </form>
 
-                {/* DODAJ LOKALIZACJĘ */}
+                {/* Dodawanie lokalizacji */}
                 <div className="text-title">DODAJ LOKALIZACJĘ:</div>
                 <form
                     className="form-single"
-                    onSubmit={e => {
+                    onSubmit={(e) => {
                         e.preventDefault();
-                        addLocation();
+                        void addLocation();
                     }}
                 >
                     <input
                         type="text"
-                        name="location"
+                        placeholder="LOKALIZACJA"
                         className="main-container-input-single"
-                        placeholder="LOKALIZACJA:"
                         value={location}
-                        onChange={e => setLocation(e.target.value)}
+                        onChange={(e) => setLocation(e.target.value)}
                         required
                     />
                     <div className="form-button-admin">
                         <button type="submit" className="form-button-green">
                             DODAJ
-                        </button>
-                    </div>
-                </form>
-
-                {/* NADAJ UPRAWNIENIA */}
-                <div className="text-title">NADAJ UPRAWNIENIA:</div>
-                <form
-                    className="form-single"
-                    onSubmit={e => {
-                        e.preventDefault();
-                        makeAdmin();
-                    }}
-                >
-                    <select
-                        name="make_admin"
-                        className="main-container-input-single"
-                        value={adminUser}
-                        onChange={e => setAdminUser(e.target.value)}
-                        required
-                    >
-                        <option value="">WYBIERZ OSOBĘ:</option>
-                        {users.map(u => (
-                            <option key={u.id} value={u.id}>
-                                {u.email}
-                            </option>
-                        ))}
-                    </select>
-                    <div className="form-button-admin">
-                        <button type="submit" className="form-button-green">
-                            NADAJ
                         </button>
                     </div>
                 </form>
