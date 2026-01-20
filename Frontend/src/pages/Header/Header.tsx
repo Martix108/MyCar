@@ -1,17 +1,48 @@
 import "./Header.css";
 import logo from "../../assets/Logo-strony.png";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../../hooks/useAuth";
 
 export default function Header() {
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        await logout();
+        navigate("/");
+    };
+
     return (
         <header>
             <div className="logo">
-                <a href="/">
-                    <img src={logo} alt="MyCar logo"/>
-                </a>
+                <Link to="/">
+                    <img src={logo} alt="MyCar logo" />
+                </Link>
             </div>
-            <a href="/logowanie" className="auth-button">
-                Zaloguj się | Zarejestruj się
-            </a>
+            <div className="header-buttons">
+                {user ? (
+                    <>
+                        {user.isAdmin && (
+                            <Link to="/admin-panel" className="admin-button">
+                                Panel Admina
+                            </Link>
+                        )}
+
+                        <Link to="/userpanel" className="auth-button">
+                            Panel Użytkownika
+                        </Link>
+
+                        <button onClick={handleLogout} className="auth-button">
+                            Wyloguj się
+                        </button>
+
+                    </>
+                ) : (
+                    <Link to="/logowanie" className="auth-button">
+                        Zaloguj się | Zarejestruj się
+                    </Link>
+                )}
+            </div>
         </header>
     );
 }
