@@ -3,12 +3,14 @@
     opacity: 0;
 }
 
-.root {
-    &:hover {
-        .controls {
-            opacity: 1;
-        }
-    }
+.indicators {
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.root:hover .controls,
+.root:hover .indicators {
+    opacity: 1;
 }
 
 .control {
