@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination } from "swiper/modules";
 import Header from "../Header/Header";
-import 'swiper/swiper-bundle.css';
 import "./AdPage.css";
 import { vehicleApi, photoApi } from "../../api";
 import type { Vehicle, Photo } from "../../types";
+import { Carousel } from '@mantine/carousel';
+import { Image } from '@mantine/core';
+import classes from './AdPageCarousel.module.css'
 
 export default function AdPage() {
     const [searchParams] = useSearchParams();
@@ -65,23 +65,27 @@ export default function AdPage() {
                 <div className="photo-info">
                     <div className="photos">
                         <div className="ad-slider">
-                            <Swiper
-                                modules={[Navigation, Pagination]}
-                                navigation
-                                pagination={{ clickable: true }}
-                                spaceBetween={10}
-                                slidesPerView={1}
+                            <Carousel
+                                withIndicators
+                                withControls
+                                height={500}
+                                draggable
+                                slideGap="md"
+                                controlSize={60}
+                                controlsOffset="xs"
+                                classNames={classes}
                             >
                                 {photoUrls.map((src, i) => (
-                                    <SwiperSlide key={i}>
-                                        <img
+                                    <Carousel.Slide key={i}>
+                                        <Image
                                             src={src}
                                             alt={`Zdjęcie ${i + 1}`}
-                                            className="ad-slide-image"
+                                            height={500}
+                                            radius="md"
                                         />
-                                    </SwiperSlide>
+                                    </Carousel.Slide>
                                 ))}
-                            </Swiper>
+                            </Carousel>
                         </div>
                     </div>
 

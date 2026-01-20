@@ -1,0 +1,29 @@
+.controls {
+    transition: opacity 150ms ease;
+    opacity: 0;
+}
+
+.root {
+    &:hover {
+        .controls {
+            opacity: 1;
+        }
+    }
+}
+
+.control {
+    &[data-inactive] {
+        opacity: 0;
+        cursor: default;
+    }
+}
+
+.indicator {
+    width: 50px;
+    height: 10px;
+    transition: width 250ms ease;
+
+    &[data-active] {
+        width: 100px;
+    }
+}

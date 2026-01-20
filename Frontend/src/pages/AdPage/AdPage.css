@@ -125,25 +125,3 @@
     object-fit: cover;
     border-radius: 8px;
 }
-
-.swiper-button-prev,
-.swiper-button-next {
-    color: white;
-    width: 4vw;
-    height: 4vw;
-}
-
-.swiper-button-prev::after,
-.swiper-button-next::after {
-    font-size: 3vw;
-    font-weight: bold;
-}
-
-.swiper-pagination-bullet {
-    background: white;
-    opacity: 0.6;
-}
-
-.swiper-pagination-bullet-active {
-    opacity: 1;
-}

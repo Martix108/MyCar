@@ -8,7 +8,7 @@ import AddAdvertisement from "./pages/AddAdvertisement/AddAdvertisement.tsx";
 import UserAdvertisements from "./pages/UserAdvertisements/UserAdvertisements.tsx";
 import AdminPanel from "./pages/AdminPanel/AdminPanel.tsx";
 import AdPage from "./pages/AdPage/AdPage.tsx";
-import { AuthProvider } from './context/AuthContext'
+import { AuthProvider } from './context'
 
 export default function App() {
     return (
