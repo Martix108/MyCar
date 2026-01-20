@@ -1,71 +1,62 @@
-import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import "./UserPanel.css";
-import Header from "../Header/Header.tsx";
-
-interface UserData {
-    id: number;
-    email: string;
-    name: string;
-    phone_number: string;
-    is_admin: number;
-}
-
-interface Ad {
-    id: number;
-    title: string;
-    price: number;
-    photo_url: string;
-}
-
-function useQuery() {
-    return new URLSearchParams(useLocation().search);
-}
+import Header from "../Header/Header";
+import { useAuth } from "../../hooks/useAuth";
+import { photoApi, vehicleApi } from "../../api";
+import type { Vehicle } from "../../types";
 
 export default function UserPanel() {
-    const query = useQuery();
-    const id = query.get("id");
+    const { user, isLoading } = useAuth();
+    const navigate = useNavigate();
 
-    // Dane użytkownika
-    const [user, setUser] = useState<UserData | null>(null);
-    const [userAd, setUserAd] = useState<Ad | null>(null);
-    const [likedAd, setLikedAd] = useState<Ad | null>(null);
+    const [userVehicles, setUserVehicles] = useState<Vehicle[]>([]);
+    const [likedVehicles, setLikedVehicles] = useState<Vehicle[]>([]);
     const [loading, setLoading] = useState(true);
 
-    // Wczytanie danych użytkownika
+    // zabezpieczenie strony
     useEffect(() => {
-        if (!id) return;
-
-        async function loadData() {
-            try {
-                //użytkownik
-                const u = await fetch(`http://localhost/Jancur-Projekt/get_user.php?id=${id}`).then((res) => res.json());
-
-                //ostatnie ogłoszenie
-                const ad = await fetch(`http://localhost/Jancur-Projekt/get_user_ad.php?id=${id}`).then((res) => res.json());
-
-                //ostatnie polubione
-                const liked = await fetch(`http://localhost/Jancur-Projekt/get_liked_ad.php?id=${id}`).then((res) => res.json());
-
-                setUser(u || null);
-                setUserAd(ad || null);
-                setLikedAd(liked || null);
-            } catch (error) {
-                console.error("Błąd pobierania danych:", error);
-            }
-
-            setLoading(false);
+        if (!isLoading && !user) {
+            navigate("/", { replace: true });
         }
+    }, [user, isLoading, navigate]);
 
-        loadData();
-    }, [id]);
+    // pobranie ogłoszeń użytkownika i polubionych
+    useEffect(() => {
+        if (!user) return;
 
-    if (loading) return <div>ładowanie...</div>;
+        (async () => {
+            setLoading(true);
+            try {
+                const allVehicles = await vehicleApi.getAll();
+
+                // moje ogłoszenia
+                const myVehicles = allVehicles
+                    .filter((v) => v.userId === user.id)
+                    .sort((a, b) => b.id - a.id); // najnowsze u góry
+                setUserVehicles(myVehicles);
+
+                // polubione ogłoszenia
+                const liked = allVehicles.filter((v) =>
+                    v.likes?.some((like) => like.userId === user.id)
+                );
+                setLikedVehicles(liked);
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        })();
+    }, [user]);
+
+    if (loading) return <div>Ładowanie...</div>;
     if (!user) return <div>Błąd ładowania danych użytkownika.</div>;
 
     const [firstName, lastName] = user.name.split(" ", 2);
 
+    const lastAd = userVehicles[0] || null;
+    const lastLikedAd = likedVehicles[0] || null;
 
     return (
         <>
@@ -79,7 +70,7 @@ export default function UserPanel() {
                     <div className="my-data-info">NAZWISKO: {lastName}</div>
                     <div className="my-data-info">HASŁO: *******</div>
                     <div className="my-data-info">EMAIL: {user.email}</div>
-                    <div className="my-data-info">NUMER TELEFONU: {user.phone_number}</div>
+                    <div className="my-data-info">NUMER TELEFONU: {user.phoneNumber}</div>
 
                     <div className="my-data-change">
                         <Link to={`/change-user-data?id=${user.id}`}>Zmień dane</Link>
@@ -92,25 +83,30 @@ export default function UserPanel() {
                     <div className="my-cars">
                         <div className="my-data-title">MOJE OGŁOSZENIA</div>
 
-                        {userAd ? (
-                            <>
-                                <div className="my-cars-photo-info">
-                                    <div className="my-cars-photo">
-                                        <img src={`../../photos/${userAd.photo_url}`} alt="zdjęcie"/>
-                                    </div>
-
-                                    <div>
-                                        <div className="my-cars-info-title">{userAd.title}</div>
-                                        <div className="my-cars-info-price">{userAd.price.toLocaleString("pl-PL")} zł</div>
+                        {lastAd ? (
+                            <div className="my-cars-photo-info">
+                                <div className="my-cars-photo">
+                                    <img
+                                        src={
+                                            lastAd.photos?.[0]?.id
+                                                ? photoApi.getUrl(lastAd.id, lastAd.photos[0].id)
+                                                : "../assets/Logo-strony.png"
+                                        }
+                                        alt={lastAd.title}
+                                    />
+                                </div>
+                                <div>
+                                    <div className="my-cars-info-title">{lastAd.title}</div>
+                                    <div className="my-cars-info-price">
+                                        {lastAd.price.toLocaleString("pl-PL")} zł
                                     </div>
                                 </div>
-
                                 <div className="my-data-change">
                                     <Link to={`/user-advertisements?id=${user.id}&is_user_ad=1`}>
                                         Pokaż wszystko
                                     </Link>
                                 </div>
-                            </>
+                            </div>
                         ) : (
                             <div className="no-ads">Brak dodanych ogłoszeń.</div>
                         )}
@@ -120,25 +116,32 @@ export default function UserPanel() {
                     <div className="my-likes">
                         <div className="my-data-title">POLUBIONE OGŁOSZENIA</div>
 
-                        {likedAd ? (
-                            <>
-                                <div className="my-cars-photo-info">
-                                    <div className="my-cars-photo">
-                                        <img src={`../../photos/${likedAd.photo_url}`} alt="zdjęcie"/>
-                                    </div>
-
-                                    <div>
-                                        <div className="my-cars-info-title">{likedAd.title}</div>
-                                        <div className="my-cars-info-price">{likedAd.price.toLocaleString("pl-PL")} zł</div>
+                        {lastLikedAd ? (
+                            <div className="my-cars-photo-info">
+                                <div className="my-cars-photo">
+                                    {lastLikedAd.photos[0] ? (
+                                        <img
+                                            src={`../../photos/${lastLikedAd.photos[0].url}`}
+                                            alt="zdjęcie"
+                                        />
+                                    ) : (
+                                        <div className="no-photo">Brak zdjęcia</div>
+                                    )}
+                                </div>
+                                <div>
+                                    <div className="my-cars-info-title">{lastLikedAd.title}</div>
+                                    <div className="my-cars-info-price">
+                                        {lastLikedAd.price.toLocaleString("pl-PL")} zł
                                     </div>
                                 </div>
-
                                 <div className="my-data-change">
-                                    <Link to={`/user-advertisements?id=${user.id}&is_liked_ad=1`}>
+                                    <Link
+                                        to={`/user-advertisements?id=${user.id}&is_liked_ad=1`}
+                                    >
                                         Pokaż wszystko
                                     </Link>
                                 </div>
-                            </>
+                            </div>
                         ) : (
                             <div className="no-ads">Brak polubionych ogłoszeń.</div>
                         )}

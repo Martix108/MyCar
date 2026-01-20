@@ -1,16 +1,19 @@
 import "./Header.css";
 import logo from "../../assets/Logo-strony.png";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth";
 
 export default function Header() {
     const { user, logout } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
 
     const handleLogout = async () => {
         await logout();
         navigate("/");
     };
+
+    const hideUserPanelButton = location.pathname === "/userpanel";
 
     return (
         <header>
@@ -28,9 +31,11 @@ export default function Header() {
                             </Link>
                         )}
 
-                        <Link to="/userpanel" className="auth-button">
-                            Panel Użytkownika
-                        </Link>
+                        {!hideUserPanelButton && (
+                            <Link to="/userpanel" className="auth-button">
+                                Panel Użytkownika
+                            </Link>
+                        )}
 
                         <button onClick={handleLogout} className="auth-button">
                             Wyloguj się
