@@ -44,11 +44,9 @@ export class CreateVehicleDto {
   @Max(new Date().getFullYear() + 1)
   year: number;
 
-  @IsEnum(DriveMode)
   @IsNotEmpty()
   driveMode: DriveMode;
 
-  @IsEnum(Color)
   @IsNotEmpty()
   color: Color;
 

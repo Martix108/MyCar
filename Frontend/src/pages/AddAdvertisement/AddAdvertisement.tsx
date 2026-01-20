@@ -216,9 +216,9 @@ export default function AddAdvertisement() {
 
                         <select name="drive_mode" required onChange={handleChange}>
                             <option value="">NAPĘD:</option>
-                            <option value="Cztery_na_cztery">4x4</option>
+                            <option value="4x4">4x4</option>
                             <option value="Na_przednie_kola">Na przednie koła</option>
-                            <option value="Na_tylnie_kola">Na tylnie koła</option>
+                            <option value="Na tylnie koła">Na tylnie koła</option>
                         </select>
 
                         <select name="color" required onChange={handleChange}>
@@ -231,7 +231,7 @@ export default function AddAdvertisement() {
                             <option value="Niebieski">Niebieski</option>
                             <option value="Granatowy">Granatowy</option>
                             <option value="Zielony">Zielony</option>
-                            <option value="Zolty">Żółty</option>
+                            <option value="Zólty">Żółty</option>
                             <option value="Brazowy">Brązowy</option>
                         </select>
 

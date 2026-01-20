@@ -13,7 +13,7 @@ export function AdCarousel({ photos }: Props) {
         <Carousel
             withIndicators
             withControls
-            height={500}
+            height={320}
             draggable
             slideGap="md"
             controlSize={60}
@@ -25,7 +25,7 @@ export function AdCarousel({ photos }: Props) {
                     <Image
                         src={src}
                         alt={`Zdjęcie ${i + 1}`}
-                        height={500}
+                        height={320}
                         radius="md"
                     />
                 </Carousel.Slide>
