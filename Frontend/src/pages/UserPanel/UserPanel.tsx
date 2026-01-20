@@ -72,9 +72,9 @@ export default function UserPanel() {
                     <div className="my-data-info">EMAIL: {user.email}</div>
                     <div className="my-data-info">NUMER TELEFONU: {user.phoneNumber}</div>
 
-                    <div className="my-data-change">
-                        <Link to={`/change-user-data?id=${user.id}`}>Zmień dane</Link>
-                    </div>
+                    {/*<div className="my-data-change">*/}
+                    {/*    <Link to={`/change-user-data?id=${user.id}`}>Zmień dane</Link>*/}
+                    {/*</div>*/}
                 </div>
 
                 {/* MOJE OGŁOSZENIA + POLUBIONE */}
@@ -84,21 +84,20 @@ export default function UserPanel() {
                         <div className="my-data-title">MOJE OGŁOSZENIA</div>
 
                         {lastAd ? (
-                            <div className="my-cars-photo-info">
-                                <div className="my-cars-photo">
-                                    <img
-                                        src={
-                                            lastAd.photos?.[0]?.id
+                            <>
+                                <div className="my-cars-photo-info">
+                                    <div className="my-cars-photo">
+                                        <img
+                                            src={lastAd.photos?.[0]?.id
                                                 ? photoApi.getUrl(lastAd.id, lastAd.photos[0].id)
-                                                : "../assets/Logo-strony.png"
-                                        }
-                                        alt={lastAd.title}
-                                    />
-                                </div>
-                                <div>
-                                    <div className="my-cars-info-title">{lastAd.title}</div>
-                                    <div className="my-cars-info-price">
-                                        {lastAd.price.toLocaleString("pl-PL")} zł
+                                                : "../assets/Logo-strony.png"}
+                                            alt={lastAd.title}/>
+                                    </div>
+                                    <div>
+                                        <div className="my-cars-info-title">{lastAd.title}</div>
+                                        <div className="my-cars-info-price">
+                                            {lastAd.price.toLocaleString("pl-PL")} zł
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="my-data-change">
@@ -106,7 +105,7 @@ export default function UserPanel() {
                                         Pokaż wszystko
                                     </Link>
                                 </div>
-                            </div>
+                            </>
                         ) : (
                             <div className="no-ads">Brak dodanych ogłoszeń.</div>
                         )}

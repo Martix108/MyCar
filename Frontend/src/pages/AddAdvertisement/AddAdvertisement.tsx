@@ -1,36 +1,36 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Header from "../Header/Header";
+import { useAuth } from "../../hooks/useAuth";
+import { vehicleApi, photoApi, brandApi, modelApi, locationApi } from "../../api";
+import type { Brand, Model, Location, Vehicle } from "../../types";
 import "./AddAdvertisement.css";
 import * as React from "react";
 
-interface Brand {
-    id: number;
-    name: string;
-}
-
-interface Model {
-    id: number;
-    name: string;
-}
-
-interface Location {
-    id: number;
-    city: string;
+interface AddForm {
+    brand: string;       // id marki jako string
+    model: string;       // id modelu jako string
+    price: string;
+    fuel: Vehicle["fuel"] | "";         // 'Benzyna' | 'Diesel' | 'LPG'
+    mileage: string;
+    gearbox: Vehicle["gearbox"] | "";   // 'Automatyczna' | 'Manualna'
+    location: string;    // id lokalizacji jako string
+    body_type: Vehicle["bodyType"] | "";
+    year: string;
+    drive_mode: Vehicle["driveMode"] | "";
+    color: Vehicle["color"] | "";
+    title: string;
+    description: string;
 }
 
 export default function AddAdvertisement() {
-    const [searchParams] = useSearchParams();
+    const { user, isLoading } = useAuth();
     const navigate = useNavigate();
-    const userId = searchParams.get("id");
 
-    /* SELECTY */
     const [brands, setBrands] = useState<Brand[]>([]);
     const [models, setModels] = useState<Model[]>([]);
     const [locations, setLocations] = useState<Location[]>([]);
-
-    /* FORM */
-    const [form, setForm] = useState({
+    const [form, setForm] = useState<AddForm>({
         brand: "",
         model: "",
         price: "",
@@ -43,104 +43,115 @@ export default function AddAdvertisement() {
         drive_mode: "",
         color: "",
         title: "",
-        description: ""
+        description: "",
     });
-
     const [photos, setPhotos] = useState<FileList | null>(null);
-    const [error, setError] = useState("");
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    /* ID użytkownika */
+    // Ochrona strony: tylko zalogowani
     useEffect(() => {
-        if (!userId) {
-            navigate("/");
+        if (!isLoading && !user) {
+            navigate("/", { replace: true });
         }
-    }, [userId, navigate]);
+    }, [user, isLoading, navigate]);
 
-    /* MARKI + LOKALIZACJE */
+    // Ładowanie marek i lokalizacji z API
     useEffect(() => {
-        async function loadInitialData() {
-            const [b, l] = await Promise.all([
-                fetch("http://localhost/Jancur-Projekt/get_brands.php").then(r => r.json()),
-                fetch("http://localhost/Jancur-Projekt/get_locations.php").then(r => r.json())
-            ]);
+        const loadInitialData = async () => {
+            try {
+                const [brandsData, locationsData] = await Promise.all([
+                    brandApi.getAll(),
+                    locationApi.getAll(),
+                ]);
+                setBrands(brandsData);
+                setLocations(locationsData);
+            } catch (err: unknown) {
+                console.error(err);
+                setError(
+                    err instanceof Error
+                        ? err.message
+                        : "Błąd pobierania danych początkowych"
+                );
+            } finally {
+                setLoading(false); // ✅ ZAWSZE się wykona
+            }
+        };
 
-            setBrands(b);
-            setLocations(l);
-            setLoading(false);
-        }
-
-        loadInitialData();
+        void loadInitialData();
     }, []);
 
-    /* MODELE */
-    async function loadModels(brandId: string) {
+    // Ładowanie modeli po zmianie marki
+    const loadModels = async (brandId: string) => {
         if (!brandId) {
             setModels([]);
             return;
         }
+        try {
+            const data = await modelApi.getByBrand(Number(brandId));
+            setModels(data);
+        } catch (err: unknown) {
+            console.error(err);
+            setError(err instanceof Error ? err.message : "Błąd pobierania modeli");
+        }
+    };
 
-        const data = await fetch(
-            `http://localhost/Jancur-Projekt/get_models.php?brand_id=${brandId}`
-        ).then(res => res.json());
-
-        setModels(data);
-    }
-
-    function handleChange(
+    const handleChange = (
         e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-    ) {
+    ) => {
         const { name, value } = e.target;
 
-        setForm(prev => ({
-            ...prev,
-            [name]: value
-        }));
+        setForm(prev => ({ ...prev, [name]: value }));
 
         if (name === "brand") {
-            loadModels(value);
+            void loadModels(value); // <- ignorujemy Promise
             setForm(prev => ({ ...prev, model: "" }));
         }
-    }
+    };
 
-    async function handleSubmit(e: React.FormEvent) {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setError("");
 
-        const data = new FormData();
+        if (!user) {
+            setError("Musisz być zalogowany");
+            return;
+        }
 
-        Object.entries(form).forEach(([key, value]) => {
-            data.append(key, value);
-        });
-
-        data.append("user_id", userId!);
-
-        if (photos) {
-            Array.from(photos).forEach(file => {
-                data.append("photos[]", file);
+        try {
+            const newVehicle = await vehicleApi.create({
+                brandId: Number(form.brand),
+                modelId: Number(form.model),
+                price: Number(form.price),
+                fuel: form.fuel as Vehicle["fuel"],
+                mileage: Number(form.mileage),
+                gearbox: form.gearbox as Vehicle["gearbox"],
+                locationId: Number(form.location),
+                bodyType: form.body_type as Vehicle["bodyType"],
+                year: Number(form.year),
+                driveMode: form.drive_mode as Vehicle["driveMode"],
+                color: form.color as Vehicle["color"],
+                title: form.title,
+                description: form.description,
+                userId: user.id,
             });
+
+            if (photos?.length) {
+                await photoApi.upload(newVehicle.id, Array.from(photos));
+            }
+
+            navigate(`/userpanel`);
+        } catch (err: unknown) {
+            console.error(err);
+            setError(err instanceof Error ? err.message : "Błąd dodawania ogłoszenia");
         }
-
-        const res = await fetch(
-            "http://localhost/Jancur-Projekt/add_advertisement.php",
-            { method: "POST", body: data }
-        );
-
-        const result = await res.json();
-
-        if (result.success) {
-            navigate(`/userpanel?id=${userId}`);
-        } else {
-            setError(result.message || "Błąd dodawania ogłoszenia");
-        }
-    }
+    };
 
     if (loading) return <div>Ładowanie...</div>;
 
     return (
         <>
             <Header />
-
             <form className="main-container-add-advertisement" onSubmit={handleSubmit}>
                 <div className="main-container-rows">
                     {/* LEWA KOLUMNA */}
@@ -205,14 +216,14 @@ export default function AddAdvertisement() {
 
                         <select name="drive_mode" required onChange={handleChange}>
                             <option value="">NAPĘD:</option>
-                            <option value="4x4">4x4</option>
-                            <option value="Na przednie koła">Na przednie koła</option>
-                            <option value="Na tylnie koła">Na tylnie koła</option>
+                            <option value="Cztery_na_cztery">4x4</option>
+                            <option value="Na_przednie_kola">Na przednie koła</option>
+                            <option value="Na_tylnie_kola">Na tylnie koła</option>
                         </select>
 
                         <select name="color" required onChange={handleChange}>
                             <option value="">KOLOR:</option>
-                            <option value="Biały">Biały</option>
+                            <option value="Bialy">Biały</option>
                             <option value="Czarny">Czarny</option>
                             <option value="Srebrny">Srebrny</option>
                             <option value="Szary">Szary</option>
@@ -220,8 +231,8 @@ export default function AddAdvertisement() {
                             <option value="Niebieski">Niebieski</option>
                             <option value="Granatowy">Granatowy</option>
                             <option value="Zielony">Zielony</option>
-                            <option value="Żółty">Żółty</option>
-                            <option value="Brązowy">Brązowy</option>
+                            <option value="Zolty">Żółty</option>
+                            <option value="Brazowy">Brązowy</option>
                         </select>
 
                         <input type="file" multiple accept="image/*" required onChange={e => setPhotos(e.target.files)} />

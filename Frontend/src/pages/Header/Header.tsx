@@ -26,7 +26,7 @@ export default function Header() {
                 {user ? (
                     <>
                         {user.isAdmin && (
-                            <Link to="/admin-panel" className="admin-button">
+                            <Link to="/admin-panel" className="admin-header-button">
                                 Panel Admina
                             </Link>
                         )}
@@ -34,6 +34,12 @@ export default function Header() {
                         {!hideUserPanelButton && (
                             <Link to="/userpanel" className="auth-button">
                                 Panel Użytkownika
+                            </Link>
+                        )}
+
+                        {hideUserPanelButton && (
+                            <Link to="/add-advertisement" className="ad-button">
+                                Dodaj ogłoszenie
                             </Link>
                         )}
 
