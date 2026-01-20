@@ -15,7 +15,7 @@
 .main-container-rows {
     display: flex;
     flex-direction: row;
-    gap: 7vw;
+    gap: 4vw;
 }
 
 .ad-data-left input,
@@ -57,8 +57,9 @@
 
 .main-container-add-advertisement textarea.my-data-right-title {
     height: 22.5vh;
-    width: 87vw;
+    width: 84vw;
     resize: none;
+    font-size: 1.5vw;
 }
 
 .main-container-add-advertisement textarea.my-data-right-title::placeholder {
@@ -68,7 +69,7 @@
 
 .main-container-title {
     height: 10vh;
-    width: 87vw;
+    width: 84vw;
     box-sizing: border-box;
     padding: 2vh;
     border: none;

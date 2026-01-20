@@ -13,20 +13,20 @@ export function AdCarousel({ photos }: Props) {
         <Carousel
             withIndicators
             withControls
-            height={320}
             draggable
             slideGap="md"
             controlSize={60}
             controlsOffset="xs"
             classNames={classes}
+            style={{height:'100%'}}
         >
             {photos.map((src, i) => (
                 <Carousel.Slide key={i}>
                     <Image
                         src={src}
                         alt={`Zdjęcie ${i + 1}`}
-                        height={320}
                         radius="md"
+                        style={{ height: '34vh', width: '100%', objectFit: 'cover' }}
                     />
                 </Carousel.Slide>
             ))}
