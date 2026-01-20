@@ -8,12 +8,14 @@ import {
   Delete,
   UseGuards,
   ParseIntPipe,
+  Query,
 } from '@nestjs/common';
 import { VehicleService } from './vehicle.service';
 import { CreateVehicleDto } from './dto/create-vehicle.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { SearchVehicleQueryDto } from './dto/search-vehicle-query.dto';
 
 @Controller('vehicles')
 export class VehicleController {
@@ -26,6 +28,11 @@ export class VehicleController {
     @CurrentUser() user: Express.RequestUser,
   ) {
     return this.vehicleService.create(createVehicleDto, user.userId);
+  }
+
+  @Get('search')
+  async search(@Query() query: SearchVehicleQueryDto) {
+    return this.vehicleService.search(query);
   }
 
   @Get()

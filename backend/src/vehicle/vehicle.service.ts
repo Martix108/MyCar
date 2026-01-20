@@ -7,6 +7,7 @@ import {
 import { CreateVehicleDto } from './dto/create-vehicle.dto';
 import { UpdateVehicleDto } from './dto/update-vehicle.dto';
 import { PrismaService } from '../prisma/prisma.service';
+import { SearchVehicleQueryDto } from './dto/search-vehicle-query.dto';
 
 @Injectable()
 export class VehicleService {
@@ -142,6 +143,72 @@ export class VehicleService {
 
     return this.prisma.vehicle.delete({
       where: { id },
+    });
+  }
+
+  async search(query: Partial<SearchVehicleQueryDto> = {}) {
+    const {
+      brandId,
+      modelId,
+      locationId,
+      fuel,
+      gearbox,
+      bodyType,
+      driveMode,
+      color,
+      priceFrom,
+      priceTo,
+      mileageFrom,
+      mileageTo,
+      yearFrom,
+      yearTo,
+    } = query;
+
+    type VehicleWhere = NonNullable<
+      Parameters<typeof this.prisma.vehicle.findMany>[0]
+    >['where'];
+
+    const where: VehicleWhere = {
+      brandId: brandId ? Number(brandId) : undefined,
+      modelId: modelId ? Number(modelId) : undefined,
+      locationId: locationId ? Number(locationId) : undefined,
+      fuel: fuel || undefined,
+      gearbox: gearbox || undefined,
+      bodyType: bodyType || undefined,
+      driveMode: driveMode || undefined,
+      color: color || undefined,
+      price:
+        priceFrom || priceTo
+          ? {
+              gte: priceFrom ? Number(priceFrom) : undefined,
+              lte: priceTo ? Number(priceTo) : undefined,
+            }
+          : undefined,
+      mileage:
+        mileageFrom || mileageTo
+          ? {
+              gte: mileageFrom ? Number(mileageFrom) : undefined,
+              lte: mileageTo ? Number(mileageTo) : undefined,
+            }
+          : undefined,
+      year:
+        yearFrom || yearTo
+          ? {
+              gte: yearFrom ? Number(yearFrom) : undefined,
+              lte: yearTo ? Number(yearTo) : undefined,
+            }
+          : undefined,
+    };
+
+    return this.prisma.vehicle.findMany({
+      where,
+      include: {
+        brand: true,
+        model: true,
+        location: true,
+        photos: { where: { isMain: true } },
+        user: { select: { id: true, name: true } },
+      },
     });
   }
 }

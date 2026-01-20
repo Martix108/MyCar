@@ -15,7 +15,7 @@ export default function SearchPage() {
     const { get, set, clear, searchParams } = useSearchParamsState()
     const models = useModels(get("brand"))
 
-    const { results } = useSearchVehicles(Object.fromEntries(searchParams))
+    const { results } = useSearchVehicles(searchParams)
 
     return (
         <>

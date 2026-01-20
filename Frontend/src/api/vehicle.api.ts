@@ -28,5 +28,5 @@ export const vehicleApi = {
 
     // Wyszukaj
     search: (query: string): Promise<Vehicle[]> =>
-        apiClient.get(`/vehicles/search?${query}`),
+        apiClient.get(`/vehicles/search?${query}`)
 }

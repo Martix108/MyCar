@@ -24,14 +24,14 @@ export const driveModeOptions = [
 ]
 
 export const colorOptions = [
-    "Biały",
-    "Czarny",
-    "Srebrny",
-    "Szary",
-    "Czerwony",
-    "Niebieski",
-    "Granatowy",
-    "Zielony",
-    "Żółty",
-    "Brązowy",
+    { value: "Bialy", label: "Biały" },
+    { value: "Czarny", label: "Czarny" },
+    { value: "Srebrny", label: "Srebrny" },
+    { value: "Szary", label: "Szary" },
+    { value: "Czerwony", label: "Czerwony" },
+    { value: "Niebieski", label: "Niebieski" },
+    { value: "Granatowy", label: "Granatowy" },
+    { value: "Zielony", label: "Zielony" },
+    { value: "Zolty", label: "Żółty" },
+    { value: "Brazowy", label: "Brązowy" },
 ]

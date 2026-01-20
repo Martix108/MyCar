@@ -5,7 +5,7 @@ import {
     bodyTypeOptions,
     driveModeOptions,
     colorOptions,
-} from './SearchPageSearchOptions.ts'
+} from './SearchPageSearchOptions.tsx'
 import { SelectField } from './SearchPageSelectField.tsx'
 import { RangeField } from './SearchPageRangeField.tsx'
 
@@ -28,26 +28,26 @@ export function SearchFilters({ brands, models, locations, get, set, clear }: Pr
                 value={brand}
                 placeholder="MARKA POJAZDU:"
                 options={brands.map(b => ({ value: String(b.id), label: b.name }))}
-                onChange={v => set("brand", v)}
+                onChange={v => set("brandId", v)}
             />
 
             {/* MODEL */}
             <SelectField
-                value={get("model")}
+                value={get("modelId")}
                 placeholder={brand ? "WYBIERZ MODEL:" : "WYBIERZ MARKĘ:"}
                 options={models.map(m => ({ value: String(m.id), label: m.name }))}
                 disabled={!brand}
-                onChange={v => set("model", v)}
+                onChange={v => set("modelId", v)}
             />
 
             {/* CENA */}
             <RangeField
-                from={get("price_min")}
-                to={get("price_max")}
+                from={get("priceFrom")}
+                to={get("priceTo")}
                 placeholderFrom="CENA OD:"
                 placeholderTo="CENA DO:"
-                onFromChange={v => set("price_min", v)}
-                onToChange={v => set("price_max", v)}
+                onFromChange={v => set("priceFrom", v)}
+                onToChange={v => set("priceTo", v)}
             />
 
             {/* PALIWO */}
@@ -60,12 +60,12 @@ export function SearchFilters({ brands, models, locations, get, set, clear }: Pr
 
             {/* PRZEBIEG */}
             <RangeField
-                from={get("mileage_min")}
-                to={get("mileage_max")}
+                from={get("mileageFrom")}
+                to={get("mileageTo")}
                 placeholderFrom="PRZEBIEG OD:"
                 placeholderTo="PRZEBIEG DO:"
-                onFromChange={v => set("mileage_min", v)}
-                onToChange={v => set("mileage_max", v)}
+                onFromChange={v => set("mileageFrom", v)}
+                onToChange={v => set("mileageTo", v)}
             />
 
             {/* SKRZYNIA */}
@@ -78,43 +78,43 @@ export function SearchFilters({ brands, models, locations, get, set, clear }: Pr
 
             {/* LOKALIZACJA */}
             <SelectField
-                value={get("location")}
+                value={get("locationId")}
                 placeholder="LOKALIZACJA:"
                 options={locations.map(l => ({ value: String(l.id), label: l.city }))}
-                onChange={v => set("location", v)}
+                onChange={v => set("locationId", v)}
             />
 
             {/* NADWOZIE */}
             <SelectField
-                value={get("body_type")}
+                value={get("bodyType")}
                 placeholder="TYP NADWOZIA:"
                 options={bodyTypeOptions.map(v => ({ value: v, label: v }))}
-                onChange={v => set("body_type", v)}
+                onChange={v => set("bodyType", v)}
             />
 
             {/* ROK */}
             <RangeField
-                from={get("year_min")}
-                to={get("year_max")}
+                from={get("yearFrom")}
+                to={get("yearTo")}
                 placeholderFrom="ROK OD:"
                 placeholderTo="ROK DO:"
-                onFromChange={v => set("year_min", v)}
-                onToChange={v => set("year_max", v)}
+                onFromChange={v => set("yearFrom", v)}
+                onToChange={v => set("yearTo", v)}
             />
 
             {/* NAPĘD */}
             <SelectField
-                value={get("drive_mode")}
+                value={get("driveMode")}
                 placeholder="NAPĘD:"
                 options={driveModeOptions}
-                onChange={v => set("drive_mode", v)}
+                onChange={v => set("driveMode", v)}
             />
 
             {/* KOLOR */}
             <SelectField
                 value={get("color")}
                 placeholder="KOLOR:"
-                options={colorOptions.map(v => ({ value: v, label: v }))}
+                options={colorOptions}
                 onChange={v => set("color", v)}
             />
 
