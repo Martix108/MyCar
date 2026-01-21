@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "./useAuth";
-import { vehicleApi } from "../api";
+import { likeApi, vehicleApi } from "../api";
 import type { Vehicle } from "../types";
 
 export function useUserPanel() {
@@ -33,10 +33,27 @@ export function useUserPanel() {
                     .sort((a, b) => b.id - a.id);
                 setUserVehicles(myVehicles);
 
-                const liked = allVehicles.filter((v) =>
-                    v.likes?.some((like) => like.userId === user.id)
+
+                const allLikes = await likeApi.getAll();
+
+                const myLikes = allLikes
+                  .filter(like => like.userId === user.id)
+                  .sort((a, b) => b.id - a.id);
+
+                if (myLikes.length === 0) {
+                  setLikedVehicles([]);
+                  return;
+                }
+
+                const lastLikedVehicleId = myLikes[0].vehicleId;
+
+                const lastLikedVehicle = allVehicles.find(
+                  v => v.id === lastLikedVehicleId
                 );
-                setLikedVehicles(liked);
+
+                setLikedVehicles(
+                  lastLikedVehicle ? [lastLikedVehicle] : []
+                );
             } catch (err) {
                 console.error(err);
             } finally {
