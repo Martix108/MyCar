@@ -44,7 +44,7 @@ export class VehicleService {
           where: { isMain: true },
         },
         user: {
-          select: { id: true, name: true }, // <-- dodane
+          select: { id: true, name: true },
         },
       },
     });
@@ -75,7 +75,6 @@ export class VehicleService {
       throw new NotFoundException('Vehicle not found');
     }
 
-    // Wyciągamy główne zdjęcie
     const mainPhoto = vehicle.photos[0];
 
     return {

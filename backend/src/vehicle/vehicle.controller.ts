@@ -23,7 +23,7 @@ export class VehicleController {
 
   @Post()
   @UseGuards(JwtAuthGuard)
-  create(
+  async create(
     @Body() createVehicleDto: CreateVehicleDto,
     @CurrentUser() user: Express.RequestUser,
   ) {
@@ -36,7 +36,7 @@ export class VehicleController {
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.vehicleService.findAll();
   }
 
@@ -46,13 +46,13 @@ export class VehicleController {
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  async findOne(@Param('id', ParseIntPipe) id: number) {
     return this.vehicleService.findOne(id);
   }
 
   @Patch(':id')
   @UseGuards(JwtAuthGuard)
-  update(
+  async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateVehicleDto: UpdateVehicleDto,
     @CurrentUser() user: Express.RequestUser,
@@ -62,7 +62,7 @@ export class VehicleController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
-  remove(
+  async remove(
     @Param('id', ParseIntPipe) id: number,
     @CurrentUser() user: Express.RequestUser,
   ) {
