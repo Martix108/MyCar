@@ -10,6 +10,7 @@ import { ModelModule } from './model/model.module';
 import { AuthModule } from './auth/auth.module';
 import { PhotoModule } from './photo/photo.module';
 import { LocationModule } from './location/location.module';
+import { LikeModule } from './like/like.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { LocationModule } from './location/location.module';
     AuthModule,
     PhotoModule,
     LocationModule,
+    LikeModule,
   ],
   controllers: [AppController],
   providers: [AppService],

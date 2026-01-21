@@ -98,6 +98,14 @@
     cursor: pointer;
     padding: 3vh;
     margin-top: 2vh;
+    color: #757575;
+    border: none;
+    background-color: rgba(217, 217, 217, 1);
+    border-radius: 10px;
+    box-shadow: 0 10px 8px rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+    appearance: none; /* usuwa domyślny wygląd strzałki (opcjonalnie) */
+    -webkit-appearance: none;
 }
 
 .form-button button.form-button-red {
