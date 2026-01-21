@@ -68,7 +68,7 @@ export function AddAdvertisementForm({
 
                     <select name="drive_mode" value={form.drive_mode} onChange={handleChange} required>
                         <option value="">NAPĘD:</option>
-                        <option value="4x4">4x4</option>
+                        <option value="Cztery_na_cztery">4x4</option>
                         <option value="Na_przednie_kola">Na przednie koła</option>
                         <option value="Na_tylnie_kola">Na tylnie koła</option>
                     </select>

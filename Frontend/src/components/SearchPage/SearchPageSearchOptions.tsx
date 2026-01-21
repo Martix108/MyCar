@@ -19,12 +19,12 @@ export const bodyTypeOptions = [
 
 export const driveModeOptions = [
     { value: "Cztery_na_cztery", label: "4x4" },
-    { value: "Na_przednie_kola", label: "Na przednie koła" },
+    { value: 'Na przednie koła', label: "Na przednie koła" },
     { value: "Na_tylnie_kola", label: "Na tylne koła" },
 ]
 
 export const colorOptions = [
-    { value: "Bialy", label: "Biały" },
+    { value: "Biały", label: "Biały" },
     { value: "Czarny", label: "Czarny" },
     { value: "Srebrny", label: "Srebrny" },
     { value: "Szary", label: "Szary" },
