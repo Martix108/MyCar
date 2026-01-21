@@ -2,19 +2,9 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import Header from "../Header/Header";
 import "./UserAdvertisements.css";
-
-interface Vehicle {
-    id: number;
-    title: string;
-    price: number;
-    mileage: number;
-    fuel: string;
-    gearbox: string;
-    year: number;
-    user_name: string;
-    location: string;
-    photo_url: string | null;
-}
+import { vehicleApi, likeApi, photoApi } from "../../api";
+import type { Vehicle, Like } from "../../types";
+import { Link } from "react-router-dom";
 
 export default function UserAdvertisements() {
     const [searchParams] = useSearchParams();
@@ -23,93 +13,132 @@ export default function UserAdvertisements() {
     const isLikedAd = searchParams.get("is_liked_ad") === "1";
 
     const [ads, setAds] = useState<Vehicle[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        if (!userId) return;
+  useEffect(() => {
+    if (!userId) return;
 
-        const params = new URLSearchParams({
-            user_id: userId,
-            ...(isLikedAd ? { is_liked_ad: "1" } : {})
-        });
+    void (async () => {
+      setLoading(true);
+      try {
+        const allVehicles = await vehicleApi.getAll();
 
-        fetch(`http://localhost/Jancur-Projekt/get_user_ads.php?${params}`)
-            .then(res => res.json())
-            .then(data => setAds(data));
-    }, [userId, isLikedAd]);
+        if (isUserAd) {
+          // tylko pojazdy użytkownika
+          const myVehicles = allVehicles
+            .filter(v => v.userId === Number(userId))
+            .sort((a, b) => b.id - a.id);
+          setAds(myVehicles);
+        } else if (isLikedAd) {
+          // wszystkie like danego użytkownika
+          const likes: Like[] = await likeApi.getAll({ userId: Number(userId) });
+          const likedVehicleIds = likes.map(l => l.vehicleId);
 
-    const deleteAd = async (id: number) => {
-        if (!window.confirm("Czy na pewno usunąć ogłoszenie?")) return;
+          const likedVehicles = allVehicles
+            .filter(v => likedVehicleIds.includes(v.id))
+            .sort((a, b) => b.id - a.id);
 
-        await fetch("http://localhost/Jancur-Projekt/delete_vehicle.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: `user_id=${userId}&vehicle_id=${id}`
-        });
+          setAds(likedVehicles);
+        } else {
+          setAds([]);
+        }
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    })();
+  }, [userId, isUserAd, isLikedAd]);
 
-        setAds(prev => prev.filter(a => a.id !== id));
-    };
+  const deleteAd = async (id: number) => {
+    if (!window.confirm("Czy na pewno usunąć ogłoszenie?")) return;
 
-    const deleteLike = async (id: number) => {
-        if (!window.confirm("Usunąć z polubionych?")) return;
+    try {
+      await vehicleApi.remove(id);
+      setAds(prev => prev.filter(a => a.id !== id));
+    } catch (err) {
+      console.error(err);
+      alert("Błąd przy usuwaniu ogłoszenia");
+    }
+  };
 
-        await fetch("http://localhost/Jancur-Projekt/delete_like.php", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: `user_id=${userId}&vehicle_id=${id}`
-        });
+  const deleteLike = async (id: number) => {
+    if (!window.confirm("Usunąć z polubionych?")) return;
 
-        setAds(prev => prev.filter(a => a.id !== id));
-    };
+    try {
+      await likeApi.removeByVehicle(id);
+      setAds(prev => prev.filter(a => a.id !== id));
+    } catch (err) {
+      console.error(err);
+      alert("Błąd przy usuwaniu polubienia");
+    }
+  };
 
-    return (
-        <>
-            <Header />
+  if (loading) return <div>Ładowanie...</div>;
 
-            <section className="results">
-                {ads.map(ad => (
-                    <div className="card" key={ad.id}>
-                        <div>
-                            <img src={ad.photo_url ? `../../photos/${ad.photo_url}` : "/logo.png"} alt={ad.title}/>
-                        </div>
+  return (
+    <>
+      <Header />
+      <section className="results">
+        {ads.length === 0 ? (
+          <div className="no-ads">
+            {isUserAd
+              ? "Brak dodanych ogłoszeń."
+              : isLikedAd
+                ? "Brak polubionych ogłoszeń."
+                : "Brak ogłoszeń."}
+          </div>
+        ) : (
+          ads.map(ad => (
+            <div className="card" key={ad.id}>
+              <div className="my-cars-photo">
+                {ad.photos?.[0] ? (
+                  <img
+                    src={photoApi.getUrl(ad.id, ad.photos[0].id)}
+                    alt={ad.title}
+                  />
+                ) : (
+                  <div className="no-photo">Brak zdjęcia</div>
+                )}
+              </div>
 
-                        <div className="car-details">
-                            <div className="car-title">
-                                <a href={`/ad/${ad.id}?${isUserAd ? "is_user_ad=1" : ""}`}>
-                                    {ad.title}
-                                </a>
-                            </div>
+              <div className="car-details">
+                <div className="car-title">
+                  <Link to={`/ad/${ad.id}`}>{ad.title}</Link>
+                </div>
 
-                            <div className="car-info">
-                                {ad.mileage.toLocaleString("pl-PL")} km | {ad.fuel} | {ad.gearbox} | {ad.year}
-                            </div>
+                <div className="car-info">
+                  {ad.mileage.toLocaleString("pl-PL")} km | {ad.fuel} | {ad.gearbox} | {ad.year}
+                </div>
 
-                            <div className="car-location">
-                                {isUserAd && (
-                                    <button className="delete-button" onClick={() => deleteAd(ad.id)}>
-                                        Usuń ogłoszenie
-                                    </button>
-                                )}
+                <div className="car-location">
+                  {isUserAd && (
+                    <button
+                      className="delete-button"
+                      onClick={() => deleteAd(ad.id)}
+                    >
+                      Usuń ogłoszenie
+                    </button>
+                  )}
 
-                                {isLikedAd && (
-                                    <button className="delete-button" onClick={() => deleteLike(ad.id)}>
-                                        Usuń z polubionych
-                                    </button>
-                                )}
+                  {isLikedAd && (
+                    <button
+                      className="delete-button"
+                      onClick={() => deleteLike(ad.id)}
+                    >
+                      Usuń z polubionych
+                    </button>
+                  )}
+                </div>
+              </div>
 
-                                {!isUserAd && !isLikedAd && (
-                                    <>
-                                        {ad.user_name} | {ad.location}
-                                    </>
-                                )}
-                            </div>
-                        </div>
-
-                        <div className="price">
-                            {ad.price.toLocaleString("pl-PL")} zł
-                        </div>
-                    </div>
-                ))}
-            </section>
-        </>
-    );
+              <div className="price">
+                {ad.price.toLocaleString("pl-PL")} zł
+              </div>
+            </div>
+          ))
+        )}
+      </section>
+    </>
+  );
 }
