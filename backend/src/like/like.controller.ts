@@ -13,10 +13,10 @@ export class LikeController {
 
   @Post()
   async create(
-    @CurrentUser('id') userId: number,
+    @CurrentUser() user: Express.RequestUser,
     @Body() dto: CreateLikeDto,
   ) {
-    const like = await this.likeService.create(userId, dto);
+    const like = await this.likeService.create(user.userId, dto);
     return new LikeResponseDto(like);
   }
 
@@ -41,10 +41,10 @@ export class LikeController {
 
   @Delete(':vehicleId')
   async remove(
-    @CurrentUser('id') userId: number,
+    @CurrentUser() user: Express.RequestUser,
     @Param('vehicleId', ParseIntPipe) vehicleId: number,
   ) {
-    const like = await this.likeService.remove(userId, vehicleId);
+    const like = await this.likeService.remove(user.userId, vehicleId);
     return new LikeResponseDto(like);
   }
 }
