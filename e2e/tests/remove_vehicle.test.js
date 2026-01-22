@@ -13,5 +13,10 @@ test('test', async ({ page }) => {
     });
     await page.getByRole('button', { name: 'Zaloguj się' }).click();
     await page.getByRole('link', { name: 'Panel Użytkownika' }).click();
-    await page.getByRole('link', { name: 'Pokaż wszystko' }).click();
+    await page.getByRole('link', { name: 'Pokaż wszystko' }).first().click();
+    page.once('dialog', dialog => {
+        console.log(`Dialog message: ${dialog.message()}`);
+        dialog.dismiss().catch(() => {});
+    });
+    await page.getByRole('button', { name: 'Usuń ogłoszenie' }).first().click();
 });

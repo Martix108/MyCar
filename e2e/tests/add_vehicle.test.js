@@ -17,10 +17,10 @@ test('test', async ({ page }) => {
     await page.locator('select[name="brand"]').selectOption('8');
     await page.locator('select[name="model"]').selectOption('19');
     await page.getByPlaceholder('CENA:').click();
-    await page.getByPlaceholder('CENA:').fill('80000');
+    await page.getByPlaceholder('CENA:').fill('75000');
     await page.locator('select[name="fuel"]').selectOption('Benzyna');
     await page.getByPlaceholder('PRZEBIEG:').click();
-    await page.getByPlaceholder('PRZEBIEG:').fill('75000');
+    await page.getByPlaceholder('PRZEBIEG:').fill('80000');
     await page.locator('select[name="gearbox"]').selectOption('Automatyczna');
     await page.locator('select[name="location"]').selectOption('17');
     await page.locator('select[name="body_type"]').selectOption('Kombi');
@@ -33,12 +33,11 @@ test('test', async ({ page }) => {
     await page.getByRole('textbox', { name: 'TYTUŁ OGŁOSZENIA:' }).click();
     await page.getByRole('textbox', { name: 'TYTUŁ OGŁOSZENIA:' }).fill('Ford Focus');
     await page.getByRole('textbox', { name: 'OPIS OGŁOSZENIA:' }).click();
-    await page.getByRole('textbox', { name: 'OPIS OGŁOSZENIA:' }).fill('Witam mam do sprzedania forda focusa');
+    await page.getByRole('textbox', { name: 'OPIS OGŁOSZENIA:' }).fill('Mam na sprzedanie forda');
     await page.getByRole('button', { name: 'DODAJ OGŁOSZENIE' }).click();
     await page.getByRole('link', { name: 'Pokaż wszystko' }).first().click();
     page.once('dialog', dialog => {
         console.log(`Dialog message: ${dialog.message()}`);
         dialog.dismiss().catch(() => {});
     });
-    await page.getByRole('button', { name: 'Usuń ogłoszenie' }).click();
 });
