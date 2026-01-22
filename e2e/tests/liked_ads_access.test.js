@@ -1,13 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('login', async ({ page }) => {
-    const context = await browser.newContext({
-        recordVideo: {
-            dir: 'videos',
-            name: 'login_and_userpanel_test.webp'
-        }
-    });
-
+test('test', async ({ page }) => {
     await page.goto('http://localhost:5173/');
     await page.getByRole('link', { name: 'Zaloguj się | Zarejestruj się' }).click();
     await page.locator('form').filter({ hasText: 'ZALOGUJ SIĘZaloguj się' }).getByPlaceholder('EMAIL:').click();
@@ -20,4 +13,5 @@ test('login', async ({ page }) => {
     });
     await page.getByRole('button', { name: 'Zaloguj się' }).click();
     await page.getByRole('link', { name: 'Panel Użytkownika' }).click();
+    await page.getByRole('link', { name: 'Pokaż wszystko' }).click();
 });

@@ -1,0 +1,11 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+    await page.goto('http://localhost:5173/');
+    await page.getByRole('link', { name: 'Zaloguj się | Zarejestruj się' }).click();
+    await page.locator('form').filter({ hasText: 'ZALOGUJ SIĘZaloguj się' }).getByPlaceholder('EMAIL:').click();
+    await page.locator('form').filter({ hasText: 'ZALOGUJ SIĘZaloguj się' }).getByPlaceholder('EMAIL:').fill('test1@test.pl');
+    await page.locator('form').filter({ hasText: 'ZALOGUJ SIĘZaloguj się' }).getByPlaceholder('EMAIL:').press('Tab');
+    await page.locator('form').filter({ hasText: 'ZALOGUJ SIĘZaloguj się' }).getByPlaceholder('HASŁO:').fill('password12');
+    await page.getByRole('button', { name: 'Zaloguj się' }).click();
+});
